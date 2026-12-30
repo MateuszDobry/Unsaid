@@ -1,0 +1,6 @@
+qwen-tts
+soundfile
+sentencepiece
+safetensors
+torch
+transformers
