@@ -1,0 +1,9 @@
+# Glos Kirilla (voice/requirements.txt) z ustalonymi wersjami; torch jak w multivsr, zeby nie pobierac drugi raz
+torch==2.7.1
+torchaudio==2.7.1
+torchvision==0.22.1
+qwen-tts==0.1.1
+transformers==4.57.3
+soundfile
+sentencepiece
+safetensors

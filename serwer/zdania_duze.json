@@ -1,0 +1,1754 @@
+[
+{
+"phrase_id": "x001",
+"texts": {
+"en": "Can I have some tea",
+"zh": "可以给我一杯茶吗？",
+"pl": "Poproszę herbatę"
+}
+},
+{
+"phrase_id": "x001_1",
+"texts": {
+"en": "I want some tea"
+},
+"grupa": "x001"
+},
+{
+"phrase_id": "x002",
+"texts": {
+"en": "Can I brush my teeth",
+"zh": "我可以刷牙吗？",
+"pl": "Czy mogę umyć zęby?"
+}
+},
+{
+"phrase_id": "x003",
+"texts": {
+"en": "I need to wash my hands",
+"zh": "我需要洗手。",
+"pl": "Muszę umyć ręce"
+}
+},
+{
+"phrase_id": "x004",
+"texts": {
+"en": "Please help me wash",
+"zh": "请帮我洗一下。",
+"pl": "Pomóż mi się umyć"
+}
+},
+{
+"phrase_id": "x005",
+"texts": {
+"en": "I want some soup",
+"zh": "我想喝点汤。",
+"pl": "Mam ochotę na zupę"
+}
+},
+{
+"phrase_id": "x006",
+"texts": {
+"en": "Can I have some coffee",
+"zh": "可以给我一杯咖啡吗？",
+"pl": "Poproszę kawę"
+}
+},
+{
+"phrase_id": "x006_1",
+"texts": {
+"en": "I want some coffee"
+},
+"grupa": "x006"
+},
+{
+"phrase_id": "x007",
+"texts": {
+"en": "Can I have some bread",
+"zh": "可以给我一点面包吗？",
+"pl": "Poproszę trochę chleba"
+}
+},
+{
+"phrase_id": "x008",
+"texts": {
+"en": "Can I eat now",
+"zh": "我现在可以吃东西了吗？",
+"pl": "Czy mogę już jeść?"
+}
+},
+{
+"phrase_id": "x009",
+"texts": {
+"en": "My mouth is dry",
+"zh": "我口干。",
+"pl": "Mam sucho w ustach"
+}
+},
+{
+"phrase_id": "x010",
+"texts": {
+"en": "My throat hurts",
+"zh": "我嗓子疼。",
+"pl": "Boli mnie gardło"
+}
+},
+{
+"phrase_id": "x011",
+"texts": {
+"en": "My head hurts",
+"zh": "我头疼。",
+"pl": "Boli mnie głowa"
+}
+},
+{
+"phrase_id": "x012",
+"texts": {
+"en": "My back hurts so much",
+"zh": "我的背很疼。",
+"pl": "Bardzo bolą mnie plecy"
+}
+},
+{
+"phrase_id": "x013",
+"texts": {
+"en": "My stomach hurts",
+"zh": "我肚子疼。",
+"pl": "Boli mnie brzuch"
+}
+},
+{
+"phrase_id": "x014",
+"texts": {
+"en": "My chest feels heavy",
+"zh": "我胸口发闷。",
+"pl": "Czuję ciężar w klatce piersiowej"
+}
+},
+{
+"phrase_id": "x015",
+"texts": {
+"en": "My legs feel so weak",
+"zh": "我的腿很没力气。",
+"pl": "Mam bardzo słabe nogi"
+}
+},
+{
+"phrase_id": "x016",
+"texts": {
+"en": "My neck feels stiff",
+"zh": "我的脖子很僵。",
+"pl": "Mam sztywny kark"
+}
+},
+{
+"phrase_id": "x017",
+"texts": {
+"en": "My eyes are burning",
+"zh": "我的眼睛很刺痛。",
+"pl": "Pieką mnie oczy"
+}
+},
+{
+"phrase_id": "x018",
+"texts": {
+"en": "My heart is racing",
+"zh": "我的心跳得很快。",
+"pl": "Serce bije mi bardzo szybko"
+}
+},
+{
+"phrase_id": "x019",
+"texts": {
+"en": "My skin feels hot",
+"zh": "我的皮肤发烫。",
+"pl": "Mam gorącą skórę"
+}
+},
+{
+"phrase_id": "x020",
+"texts": {
+"en": "It hurts to talk",
+"zh": "我一说话就疼。",
+"pl": "Boli mnie, gdy mówię"
+}
+},
+{
+"phrase_id": "x021",
+"texts": {
+"en": "It hurts to breathe",
+"zh": "我一呼吸就疼。",
+"pl": "Boli mnie, gdy oddycham"
+}
+},
+{
+"phrase_id": "x022",
+"texts": {
+"en": "My voice is gone",
+"zh": "我发不出声音了。",
+"pl": "Nie mam głosu"
+}
+},
+{
+"phrase_id": "x023",
+"texts": {
+"en": "I cannot speak right now",
+"zh": "我现在不能说话。",
+"pl": "Nie mogę teraz mówić"
+}
+},
+{
+"phrase_id": "x024",
+"texts": {
+"en": "I feel very weak",
+"zh": "我感觉很虚弱。",
+"pl": "Czuję się bardzo słabo"
+}
+},
+{
+"phrase_id": "x025",
+"texts": {
+"en": "I am very uncomfortable here",
+"zh": "我在这里很不舒服。",
+"pl": "Jest mi tu bardzo niewygodnie"
+}
+},
+{
+"phrase_id": "x026",
+"texts": {
+"en": "Can you bring me a pillow",
+"zh": "可以帮我拿个枕头吗？",
+"pl": "Czy możesz przynieść mi poduszkę?"
+}
+},
+{
+"phrase_id": "x027",
+"texts": {
+"en": "I need some quiet right now",
+"zh": "我现在需要安静。",
+"pl": "Potrzebuję teraz ciszy"
+}
+},
+{
+"phrase_id": "x028",
+"texts": {
+"en": "The noise is too loud",
+"zh": "声音太吵了。",
+"pl": "Jest za głośno"
+}
+},
+{
+"phrase_id": "x029",
+"texts": {
+"en": "I will try to sleep now",
+"zh": "我现在想睡一会儿。",
+"pl": "Spróbuję teraz zasnąć"
+}
+},
+{
+"phrase_id": "x030",
+"texts": {
+"en": "Can you call a nurse",
+"zh": "可以叫一下护士吗？",
+"pl": "Czy możesz wezwać pielęgniarkę?"
+}
+},
+{
+"phrase_id": "x030_1",
+"texts": {
+"en": "Please call a nurse"
+},
+"grupa": "x030"
+},
+{
+"phrase_id": "x030_2",
+"texts": {
+"en": "I need a nurse"
+},
+"grupa": "x030"
+},
+{
+"phrase_id": "x031",
+"texts": {
+"en": "I need help right now",
+"zh": "我现在需要帮助。",
+"pl": "Potrzebuję teraz pomocy"
+}
+},
+{
+"phrase_id": "x031_1",
+"texts": {
+"en": "I need help"
+},
+"grupa": "x031"
+},
+{
+"phrase_id": "x031_2",
+"texts": {
+"en": "Please help me"
+},
+"grupa": "x031"
+},
+{
+"phrase_id": "x032",
+"texts": {
+"en": "I am in pain",
+"zh": "我很疼。",
+"pl": "Bardzo mnie boli"
+}
+},
+{
+"phrase_id": "x033",
+"texts": {
+"en": "Can someone bring me my medicine",
+"zh": "可以帮我拿一下药吗？",
+"pl": "Czy ktoś może przynieść mi leki?"
+}
+},
+{
+"phrase_id": "x034",
+"texts": {
+"en": "I miss my family so much",
+"zh": "我非常想念家人。",
+"pl": "Bardzo tęsknię za rodziną"
+}
+},
+{
+"phrase_id": "x035",
+"texts": {
+"en": "Can you call my wife",
+"zh": "可以给我妻子打个电话吗？",
+"pl": "Czy możesz zadzwonić do mojej żony?"
+}
+},
+{
+"phrase_id": "x036",
+"texts": {
+"en": "Can you call my husband",
+"zh": "可以给我丈夫打个电话吗？",
+"pl": "Czy możesz zadzwonić do mojego męża?"
+}
+},
+{
+"phrase_id": "x037",
+"texts": {
+"en": "Please call my mom",
+"zh": "请给我妈妈打电话。",
+"pl": "Zadzwoń do mojej mamy"
+}
+},
+{
+"phrase_id": "x037_1",
+"texts": {
+"en": "Can you call my mom"
+},
+"grupa": "x037"
+},
+{
+"phrase_id": "x038",
+"texts": {
+"en": "Please call my dad",
+"zh": "请给我爸爸打电话。",
+"pl": "Zadzwoń do mojego taty"
+}
+},
+{
+"phrase_id": "x038_1",
+"texts": {
+"en": "Can you call my dad"
+},
+"grupa": "x038"
+},
+{
+"phrase_id": "x039",
+"texts": {
+"en": "My son is coming soon",
+"zh": "我儿子很快就来。",
+"pl": "Mój syn niedługo przyjdzie"
+}
+},
+{
+"phrase_id": "x040",
+"texts": {
+"en": "My daughter is coming soon",
+"zh": "我女儿很快就来。",
+"pl": "Moja córka niedługo przyjdzie"
+}
+},
+{
+"phrase_id": "x041",
+"texts": {
+"en": "Please tell mom I love her",
+"zh": "请告诉妈妈我爱她。",
+"pl": "Powiedz mamie, że ją kocham"
+}
+},
+{
+"phrase_id": "x042",
+"texts": {
+"en": "Please tell them I am fine",
+"zh": "请告诉他们我没事。",
+"pl": "Powiedz im, że nic mi nie jest"
+}
+},
+{
+"phrase_id": "x043",
+"texts": {
+"en": "They are waiting for me",
+"zh": "他们在等我。",
+"pl": "Oni na mnie czekają"
+}
+},
+{
+"phrase_id": "x044",
+"texts": {
+"en": "Can I see my family",
+"zh": "我可以见我的家人吗？",
+"pl": "Czy mogę zobaczyć się z rodziną?"
+}
+},
+{
+"phrase_id": "x045",
+"texts": {
+"en": "When can I walk",
+"zh": "我什么时候能走路？",
+"pl": "Kiedy będę chodzić?"
+}
+},
+{
+"phrase_id": "x046",
+"texts": {
+"en": "Will I be okay",
+"zh": "我会好起来吗？",
+"pl": "Czy wszystko ze mną będzie dobrze?"
+}
+},
+{
+"phrase_id": "x046_1",
+"texts": {
+"en": "Am I going to be okay"
+},
+"grupa": "x046"
+},
+{
+"phrase_id": "x047",
+"texts": {
+"en": "Will it hurt",
+"zh": "会疼吗？",
+"pl": "Czy to będzie bolało?"
+}
+},
+{
+"phrase_id": "x048",
+"texts": {
+"en": "How long will it take",
+"zh": "需要多长时间？",
+"pl": "Jak długo to potrwa?"
+}
+},
+{
+"phrase_id": "x049",
+"texts": {
+"en": "What are the results",
+"zh": "结果怎么样？",
+"pl": "Jakie są wyniki?"
+}
+},
+{
+"phrase_id": "x050",
+"texts": {
+"en": "What happens next",
+"zh": "接下来怎么办？",
+"pl": "Co będzie dalej?"
+}
+},
+{
+"phrase_id": "x051",
+"texts": {
+"en": "What did the doctor say",
+"zh": "医生怎么说？",
+"pl": "Co powiedział lekarz?"
+}
+},
+{
+"phrase_id": "x052",
+"texts": {
+"en": "When is the test",
+"zh": "检查是什么时候？",
+"pl": "Kiedy jest badanie?"
+}
+},
+{
+"phrase_id": "x053",
+"texts": {
+"en": "Do I need medicine",
+"zh": "我需要吃药吗？",
+"pl": "Czy potrzebuję leków?"
+}
+},
+{
+"phrase_id": "x054",
+"texts": {
+"en": "How often should I take this",
+"zh": "这个多久吃一次？",
+"pl": "Jak często mam to brać?"
+}
+},
+{
+"phrase_id": "x055",
+"texts": {
+"en": "I am allergic to this medicine",
+"zh": "我对这种药过敏。",
+"pl": "Mam uczulenie na ten lek"
+}
+},
+{
+"phrase_id": "x056",
+"texts": {
+"en": "Can I go outside",
+"zh": "我可以出去吗？",
+"pl": "Czy mogę wyjść na zewnątrz?"
+}
+},
+{
+"phrase_id": "x057",
+"texts": {
+"en": "Can I watch TV",
+"zh": "我可以看电视吗？",
+"pl": "Czy mogę pooglądać telewizję?"
+}
+},
+{
+"phrase_id": "x058",
+"texts": {
+"en": "I feel so alone",
+"zh": "我觉得很孤单。",
+"pl": "Czuję się bardzo samotnie"
+}
+},
+{
+"phrase_id": "x059",
+"texts": {
+"en": "I am very sad",
+"zh": "我很难过。",
+"pl": "Bardzo mi smutno"
+}
+},
+{
+"phrase_id": "x060",
+"texts": {
+"en": "I am so happy to see you",
+"zh": "见到你我很高兴。",
+"pl": "Bardzo się cieszę, że cię widzę"
+}
+},
+{
+"phrase_id": "x061",
+"texts": {
+"en": "Please do not leave",
+"zh": "请不要走。",
+"pl": "Nie odchodź"
+}
+},
+{
+"phrase_id": "x061_1",
+"texts": {
+"en": "Please don't leave me"
+},
+"grupa": "x061"
+},
+{
+"phrase_id": "x062",
+"texts": {
+"en": "Please come back soon",
+"zh": "请快点回来。",
+"pl": "Wróć szybko"
+}
+},
+{
+"phrase_id": "x063",
+"texts": {
+"en": "Please hold my hand",
+"zh": "请握住我的手。",
+"pl": "Potrzymaj mnie za rękę"
+}
+},
+{
+"phrase_id": "x064",
+"texts": {
+"en": "I will get better",
+"zh": "我会好起来的。",
+"pl": "Wyzdrowieję"
+}
+},
+{
+"phrase_id": "x065",
+"texts": {
+"en": "Thank you for your help",
+"zh": "谢谢你的帮助。",
+"pl": "Dziękuję za pomoc"
+}
+},
+{
+"phrase_id": "x065_1",
+"texts": {
+"en": "Thank you for helping me"
+},
+"grupa": "x065"
+},
+{
+"phrase_id": "x065_2",
+"texts": {
+"en": "Thanks for helping me"
+},
+"grupa": "x065"
+},
+{
+"phrase_id": "x065_3",
+"texts": {
+"en": "Thanks for your help"
+},
+"grupa": "x065"
+},
+{
+"phrase_id": "x066",
+"texts": {
+"en": "Thank you very much",
+"zh": "非常感谢。",
+"pl": "Bardzo dziękuję"
+}
+},
+{
+"phrase_id": "x067",
+"texts": {
+"en": "You are very kind",
+"zh": "你人真好。",
+"pl": "To bardzo miłe z twojej strony"
+}
+},
+{
+"phrase_id": "x068",
+"texts": {
+"en": "Nice to meet you",
+"zh": "很高兴认识你。",
+"pl": "Miło mi cię poznać"
+}
+},
+{
+"phrase_id": "x069",
+"texts": {
+"en": "Have a good day",
+"zh": "祝你今天愉快。",
+"pl": "Miłego dnia"
+}
+},
+{
+"phrase_id": "x070",
+"texts": {
+"en": "Please do not worry about me",
+"zh": "请不要为我担心。",
+"pl": "Nie martw się o mnie"
+}
+},
+{
+"phrase_id": "x071",
+"texts": {
+"en": "Please take care of yourself",
+"zh": "请照顾好自己。",
+"pl": "Dbaj o siebie"
+}
+},
+{
+"phrase_id": "x072",
+"texts": {
+"en": "Could you please tell me more",
+"zh": "可以多告诉我一些吗？",
+"pl": "Czy możesz powiedzieć mi więcej?"
+}
+},
+{
+"phrase_id": "x073",
+"texts": {
+"en": "Can you speak slowly",
+"zh": "你可以说慢一点吗？",
+"pl": "Czy możesz mówić wolniej?"
+}
+},
+{
+"phrase_id": "x073_1",
+"texts": {
+"en": "Please speak slowly"
+},
+"grupa": "x073"
+},
+{
+"phrase_id": "x074",
+"texts": {
+"en": "Listen to me please",
+"zh": "请听我说。",
+"pl": "Posłuchaj mnie, proszę"
+}
+},
+{
+"phrase_id": "x075",
+"texts": {
+"en": "I am sorry",
+"zh": "对不起。",
+"pl": "Przepraszam"
+}
+},
+{
+"phrase_id": "x075_1",
+"texts": {
+"en": "I'm sorry"
+},
+"grupa": "x075"
+},
+{
+"phrase_id": "x076",
+"texts": {
+"en": "Please forgive me",
+"zh": "请原谅我。",
+"pl": "Wybacz mi"
+}
+},
+{
+"phrase_id": "x077",
+"texts": {
+"en": "You misunderstood what I said",
+"zh": "你误会了我的话。",
+"pl": "To nieporozumienie, chodziło mi o coś innego"
+}
+},
+{
+"phrase_id": "x078",
+"texts": {
+"en": "That was not my intention",
+"zh": "那不是我的本意。",
+"pl": "Nie taki był mój zamiar"
+}
+},
+{
+"phrase_id": "x079",
+"texts": {
+"en": "I agree with you",
+"zh": "我同意你的看法。",
+"pl": "Zgadzam się z tobą"
+}
+},
+{
+"phrase_id": "x080",
+"texts": {
+"en": "I do not want that",
+"zh": "我不想要那个。",
+"pl": "Nie chcę tego"
+}
+},
+{
+"phrase_id": "x080_1",
+"texts": {
+"en": "I don't want that"
+},
+"grupa": "x080"
+},
+{
+"phrase_id": "x081",
+"texts": {
+"en": "I do not know",
+"zh": "我不知道。",
+"pl": "Nie wiem"
+}
+},
+{
+"phrase_id": "x081_1",
+"texts": {
+"en": "I don't know"
+},
+"grupa": "x081"
+},
+{
+"phrase_id": "x082",
+"texts": {
+"en": "I need to think about it",
+"zh": "我需要考虑一下。",
+"pl": "Muszę się nad tym zastanowić"
+}
+},
+{
+"phrase_id": "x083",
+"texts": {
+"en": "Let me explain",
+"zh": "让我解释一下。",
+"pl": "Pozwól mi wyjaśnić"
+}
+},
+{
+"phrase_id": "x084",
+"texts": {
+"en": "Can you help me",
+"zh": "你能帮帮我吗？",
+"pl": "Czy możesz mi pomóc?"
+}
+},
+{
+"phrase_id": "x085",
+"texts": {
+"en": "Leave me alone please",
+"zh": "请让我一个人待会儿。",
+"pl": "Zostaw mnie na chwilę w spokoju"
+}
+},
+{
+"phrase_id": "x086",
+"texts": {
+"en": "I cannot find my glasses",
+"zh": "我找不到我的眼镜。",
+"pl": "Nie mogę znaleźć okularów"
+}
+},
+{
+"phrase_id": "x087",
+"texts": {
+"en": "I cannot find my keys",
+"zh": "我找不到我的钥匙。",
+"pl": "Nie mogę znaleźć kluczy"
+}
+},
+{
+"phrase_id": "x088",
+"texts": {
+"en": "I lost my wallet",
+"zh": "我的钱包丢了。",
+"pl": "Zginął mi portfel"
+}
+},
+{
+"phrase_id": "x089",
+"texts": {
+"en": "I lost my passport",
+"zh": "我的护照丢了。",
+"pl": "Zginął mi paszport"
+}
+},
+{
+"phrase_id": "x090",
+"texts": {
+"en": "My phone battery is dead",
+"zh": "我的手机没电了。",
+"pl": "Padła mi bateria w telefonie"
+}
+},
+{
+"phrase_id": "x091",
+"texts": {
+"en": "Can I charge my phone here",
+"zh": "我可以在这里给手机充电吗？",
+"pl": "Czy mogę tu naładować telefon?"
+}
+},
+{
+"phrase_id": "x092",
+"texts": {
+"en": "I miss you so much",
+"zh": "我很想你。",
+"pl": "Bardzo za tobą tęsknię"
+}
+},
+{
+"phrase_id": "x093",
+"texts": {
+"en": "You are my best friend",
+"zh": "你是我最好的朋友。",
+"pl": "Jesteś moją najbliższą osobą"
+}
+},
+{
+"phrase_id": "x094",
+"texts": {
+"en": "I will always love you",
+"zh": "我会永远爱你。",
+"pl": "Zawsze będę cię kochać"
+}
+},
+{
+"phrase_id": "x095",
+"texts": {
+"en": "Goodbye my friend",
+"zh": "再见，我的朋友。",
+"pl": "Żegnaj, przyjacielu"
+}
+},
+{
+"phrase_id": "x096",
+"texts": {
+"en": "See you soon",
+"zh": "回头见。",
+"pl": "Do zobaczenia"
+}
+},
+{
+"phrase_id": "x097",
+"texts": {
+"en": "Please help me turn over",
+"zh": "请帮我翻个身。",
+"pl": "Pomóż mi się obrócić"
+}
+},
+{
+"phrase_id": "x098",
+"texts": {
+"en": "I want to walk",
+"zh": "我想走一走。",
+"pl": "Chcę się przejść"
+}
+},
+{
+"phrase_id": "x099",
+"texts": {
+"en": "Can I sit here",
+"zh": "我可以坐这里吗？",
+"pl": "Czy mogę tu usiąść?"
+}
+},
+{
+"phrase_id": "x100",
+"texts": {
+"en": "I am falling down",
+"zh": "我要摔倒了。",
+"pl": "Zaraz upadnę"
+}
+},
+{
+"phrase_id": "x101",
+"texts": {
+"en": "Hello, how are you",
+"zh": "你好，你好吗？",
+"pl": "Cześć, jak się masz?"
+}
+},
+{
+"phrase_id": "x101_1",
+"texts": {
+"en": "How are you"
+},
+"grupa": "x101"
+},
+{
+"phrase_id": "x102",
+"texts": {
+"en": "Good morning",
+"zh": "早上好。",
+"pl": "Dzień dobry"
+}
+},
+{
+"phrase_id": "x103",
+"texts": {
+"en": "Good evening",
+"zh": "晚上好。",
+"pl": "Dobry wieczór"
+}
+},
+{
+"phrase_id": "x104",
+"texts": {
+"en": "What is your name",
+"zh": "你叫什么名字？",
+"pl": "Jak masz na imię?"
+}
+},
+{
+"phrase_id": "x105",
+"texts": {
+"en": "Where are you from",
+"zh": "你是哪里人？",
+"pl": "Skąd jesteś?"
+}
+},
+{
+"phrase_id": "x106",
+"texts": {
+"en": "I am from Poland",
+"zh": "我来自波兰。",
+"pl": "Jestem z Polski"
+}
+},
+{
+"phrase_id": "x107",
+"texts": {
+"en": "Happy New Year",
+"zh": "新年快乐！",
+"pl": "Szczęśliwego Nowego Roku"
+}
+},
+{
+"phrase_id": "x108",
+"texts": {
+"en": "Welcome to our project",
+"zh": "欢迎了解我们的项目。",
+"pl": "Witamy w naszym projekcie"
+}
+},
+{
+"phrase_id": "x109",
+"texts": {
+"en": "I do not speak Chinese",
+"zh": "我不会说中文。",
+"pl": "Nie mówię po chińsku"
+}
+},
+{
+"phrase_id": "x110",
+"texts": {
+"en": "Do you speak English",
+"zh": "你会说英语吗？",
+"pl": "Czy mówisz po angielsku?"
+}
+},
+{
+"phrase_id": "x111",
+"texts": {
+"en": "How much does it cost",
+"zh": "这个多少钱？",
+"pl": "Ile to kosztuje?"
+}
+},
+{
+"phrase_id": "x111_1",
+"texts": {
+"en": "How much is it"
+},
+"grupa": "x111"
+},
+{
+"phrase_id": "x111_2",
+"texts": {
+"en": "How much is this"
+},
+"grupa": "x111"
+},
+{
+"phrase_id": "x112",
+"texts": {
+"en": "That is too expensive",
+"zh": "太贵了。",
+"pl": "To za drogie"
+}
+},
+{
+"phrase_id": "x113",
+"texts": {
+"en": "Can I pay by card",
+"zh": "可以刷卡吗？",
+"pl": "Czy mogę zapłacić kartą?"
+}
+},
+{
+"phrase_id": "x114",
+"texts": {
+"en": "Where is the bathroom",
+"zh": "洗手间在哪里？",
+"pl": "Gdzie jest toaleta?"
+}
+},
+{
+"phrase_id": "x114_1",
+"texts": {
+"en": "Where is the toilet"
+},
+"grupa": "x114"
+},
+{
+"phrase_id": "x115",
+"texts": {
+"en": "Where is the train station",
+"zh": "火车站在哪里？",
+"pl": "Gdzie jest dworzec?"
+}
+},
+{
+"phrase_id": "x116",
+"texts": {
+"en": "Where is the nearest pharmacy",
+"zh": "最近的药店在哪里？",
+"pl": "Gdzie jest najbliższa apteka?"
+}
+},
+{
+"phrase_id": "x117",
+"texts": {
+"en": "Can you call me a taxi",
+"zh": "可以帮我叫辆出租车吗？",
+"pl": "Czy możesz zamówić mi taksówkę?"
+}
+},
+{
+"phrase_id": "x118",
+"texts": {
+"en": "Please take me to this address",
+"zh": "请带我去这个地址。",
+"pl": "Zawieź mnie pod ten adres"
+}
+},
+{
+"phrase_id": "x119",
+"texts": {
+"en": "I am lost",
+"zh": "我迷路了。",
+"pl": "Nie wiem, gdzie jestem"
+}
+},
+{
+"phrase_id": "x120",
+"texts": {
+"en": "Can you show me the way",
+"zh": "你可以给我指路吗？",
+"pl": "Czy możesz pokazać mi drogę?"
+}
+},
+{
+"phrase_id": "x121",
+"texts": {
+"en": "What time is it",
+"zh": "现在几点了？",
+"pl": "Która jest godzina?"
+}
+},
+{
+"phrase_id": "x122",
+"texts": {
+"en": "I would like to order food",
+"zh": "我想点餐。",
+"pl": "Chcę zamówić jedzenie"
+}
+},
+{
+"phrase_id": "x123",
+"texts": {
+"en": "Can I have the menu please",
+"zh": "请给我菜单。",
+"pl": "Poproszę menu"
+}
+},
+{
+"phrase_id": "x124",
+"texts": {
+"en": "Can I have the bill please",
+"zh": "请结账。",
+"pl": "Poproszę rachunek"
+}
+},
+{
+"phrase_id": "x125",
+"texts": {
+"en": "No meat please",
+"zh": "请不要放肉。",
+"pl": "Proszę bez mięsa"
+}
+},
+{
+"phrase_id": "x126",
+"texts": {
+"en": "It is not spicy, right",
+"zh": "这个不辣，对吧？",
+"pl": "To nie jest ostre, prawda?"
+}
+},
+{
+"phrase_id": "x127",
+"texts": {
+"en": "Can you write it down",
+"zh": "你可以写下来吗？",
+"pl": "Czy możesz to zapisać?"
+}
+},
+{
+"phrase_id": "x128",
+"texts": {
+"en": "I am in a meeting",
+"zh": "我正在开会。",
+"pl": "Jestem na spotkaniu"
+}
+},
+{
+"phrase_id": "x129",
+"texts": {
+"en": "I will call you later",
+"zh": "我晚点给你打电话。",
+"pl": "Zadzwonię później"
+}
+},
+{
+"phrase_id": "x130",
+"texts": {
+"en": "I am on my way",
+"zh": "我在路上了。",
+"pl": "Już jadę"
+}
+},
+{
+"phrase_id": "x131",
+"texts": {
+"en": "Please wait for me",
+"zh": "请等等我。",
+"pl": "Poczekaj na mnie"
+}
+},
+{
+"phrase_id": "x132",
+"texts": {
+"en": "I am running late",
+"zh": "我要迟到了。",
+"pl": "Trochę się spóźnię"
+}
+},
+{
+"phrase_id": "x133",
+"texts": {
+"en": "Can we talk later",
+"zh": "我们可以晚点聊吗？",
+"pl": "Czy możemy porozmawiać później?"
+}
+},
+{
+"phrase_id": "x134",
+"texts": {
+"en": "The baby is sleeping",
+"zh": "宝宝在睡觉。",
+"pl": "Dziecko śpi"
+}
+},
+{
+"phrase_id": "x135",
+"texts": {
+"en": "Can you take a picture",
+"zh": "你可以帮忙拍张照吗？",
+"pl": "Czy możesz zrobić zdjęcie?"
+}
+},
+{
+"phrase_id": "x136",
+"texts": {
+"en": "It is beautiful here",
+"zh": "这里很美。",
+"pl": "Pięknie tu"
+}
+},
+{
+"phrase_id": "x137",
+"texts": {
+"en": "I like it very much",
+"zh": "我很喜欢。",
+"pl": "Bardzo mi się to podoba"
+}
+},
+{
+"phrase_id": "x138",
+"texts": {
+"en": "Can I go to the toilet",
+"zh": "我可以去洗手间吗？",
+"pl": "Czy mogę iść do toalety?"
+}
+},
+{
+"phrase_id": "x138_1",
+"texts": {
+"en": "Can I go to toilet"
+},
+"grupa": "x138"
+},
+{
+"phrase_id": "x138_2",
+"texts": {
+"en": "Can I go to the bathroom"
+},
+"grupa": "x138"
+},
+{
+"phrase_id": "x138_3",
+"texts": {
+"en": "Can I use the bathroom"
+},
+"grupa": "x138"
+},
+{
+"phrase_id": "x138_4",
+"texts": {
+"en": "Can I use the toilet"
+},
+"grupa": "x138"
+},
+{
+"phrase_id": "x138_5",
+"texts": {
+"en": "May I go to the toilet"
+},
+"grupa": "x138"
+},
+{
+"phrase_id": "x139",
+"texts": {
+"en": "Can I have a blanket",
+"zh": "可以给我一条毯子吗？",
+"pl": "Poproszę koc"
+}
+},
+{
+"phrase_id": "x139_1",
+"texts": {
+"en": "I need a blanket"
+},
+"grupa": "x139"
+},
+{
+"phrase_id": "x139_2",
+"texts": {
+"en": "Please give me a blanket"
+},
+"grupa": "x139"
+},
+{
+"phrase_id": "x139_3",
+"texts": {
+"en": "Can you bring me a blanket"
+},
+"grupa": "x139"
+},
+{
+"phrase_id": "x140",
+"texts": {
+"en": "Can I go home",
+"zh": "我可以回家吗？",
+"pl": "Czy mogę wrócić do domu?"
+}
+},
+{
+"phrase_id": "x141",
+"texts": {
+"en": "I want to go home",
+"zh": "我想回家。",
+"pl": "Chcę wrócić do domu"
+}
+},
+{
+"phrase_id": "x142",
+"texts": {
+"en": "How did the operation go",
+"zh": "手术做得怎么样？",
+"pl": "Jak poszła operacja?"
+}
+},
+{
+"phrase_id": "x142_1",
+"texts": {
+"en": "How did the surgery go"
+},
+"grupa": "x142"
+},
+{
+"phrase_id": "x_toilet_1",
+"texts": {
+"en": "I need to go to the toilet"
+},
+"grupa": "toilet"
+},
+{
+"phrase_id": "x_toilet_2",
+"texts": {
+"en": "I need to use the bathroom"
+},
+"grupa": "toilet"
+},
+{
+"phrase_id": "x_toilet_3",
+"texts": {
+"en": "I need to use the toilet"
+},
+"grupa": "toilet"
+},
+{
+"phrase_id": "x_toilet_4",
+"texts": {
+"en": "I need the bathroom"
+},
+"grupa": "toilet"
+},
+{
+"phrase_id": "x_toilet_5",
+"texts": {
+"en": "I need the toilet"
+},
+"grupa": "toilet"
+},
+{
+"phrase_id": "x_toilet_6",
+"texts": {
+"en": "I want to go to the toilet"
+},
+"grupa": "toilet"
+},
+{
+"phrase_id": "x_toilet_7",
+"texts": {
+"en": "I want to go to the bathroom"
+},
+"grupa": "toilet"
+},
+{
+"phrase_id": "x_toilet_8",
+"texts": {
+"en": "I have to go to the bathroom"
+},
+"grupa": "toilet"
+},
+{
+"phrase_id": "x_toilet_9",
+"texts": {
+"en": "I have to go to the toilet"
+},
+"grupa": "toilet"
+},
+{
+"phrase_id": "x_water_1",
+"texts": {
+"en": "I need water"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_2",
+"texts": {
+"en": "I want some water"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_3",
+"texts": {
+"en": "I want water"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_4",
+"texts": {
+"en": "Can I have some water"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_5",
+"texts": {
+"en": "Can I get some water"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_6",
+"texts": {
+"en": "Please give me some water"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_7",
+"texts": {
+"en": "Can you give me some water"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_8",
+"texts": {
+"en": "I am thirsty"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_9",
+"texts": {
+"en": "I am very thirsty"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_10",
+"texts": {
+"en": "I need a glass of water"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_water_11",
+"texts": {
+"en": "I would like some water"
+},
+"grupa": "water"
+},
+{
+"phrase_id": "x_pain_here_1",
+"texts": {
+"en": "It hurts here"
+},
+"grupa": "pain_here"
+},
+{
+"phrase_id": "x_pain_here_2",
+"texts": {
+"en": "I have pain here"
+},
+"grupa": "pain_here"
+},
+{
+"phrase_id": "x_family_1",
+"texts": {
+"en": "Can you call my family"
+},
+"grupa": "family"
+},
+{
+"phrase_id": "x_family_2",
+"texts": {
+"en": "Call my family please"
+},
+"grupa": "family"
+},
+{
+"phrase_id": "x_family_3",
+"texts": {
+"en": "I want to call my family"
+},
+"grupa": "family"
+},
+{
+"phrase_id": "x_light_off_1",
+"texts": {
+"en": "Please turn off the light"
+},
+"grupa": "light_off"
+},
+{
+"phrase_id": "x_light_off_2",
+"texts": {
+"en": "Can you turn the light off"
+},
+"grupa": "light_off"
+},
+{
+"phrase_id": "x_light_off_3",
+"texts": {
+"en": "Turn off the light please"
+},
+"grupa": "light_off"
+},
+{
+"phrase_id": "x_light_off_4",
+"texts": {
+"en": "Could you turn off the light"
+},
+"grupa": "light_off"
+},
+{
+"phrase_id": "x_go_home_1",
+"texts": {
+"en": "When can I go back home"
+},
+"grupa": "go_home"
+},
+{
+"phrase_id": "x_go_home_2",
+"texts": {
+"en": "When will I go home"
+},
+"grupa": "go_home"
+},
+{
+"phrase_id": "x_go_home_3",
+"texts": {
+"en": "When do I go home"
+},
+"grupa": "go_home"
+},
+{
+"phrase_id": "x_wait_1",
+"texts": {
+"en": "Wait, I want to say something"
+},
+"grupa": "wait"
+},
+{
+"phrase_id": "x_not_meant_1",
+"texts": {
+"en": "That is not what I meant"
+},
+"grupa": "not_meant"
+},
+{
+"phrase_id": "x_not_meant_2",
+"texts": {
+"en": "That's not what I meant"
+},
+"grupa": "not_meant"
+},
+{
+"phrase_id": "x_not_meant_3",
+"texts": {
+"en": "That's not what I meant to say"
+},
+"grupa": "not_meant"
+},
+{
+"phrase_id": "x_not_meant_4",
+"texts": {
+"en": "I did not mean that"
+},
+"grupa": "not_meant"
+},
+{
+"phrase_id": "x_operation_1",
+"texts": {
+"en": "Did the surgery go well"
+},
+"grupa": "operation"
+},
+{
+"phrase_id": "x_operation_2",
+"texts": {
+"en": "Was the operation successful"
+},
+"grupa": "operation"
+},
+{
+"phrase_id": "x_thanks_today_1",
+"texts": {
+"en": "Thanks for helping me today"
+},
+"grupa": "thanks_today"
+},
+{
+"phrase_id": "x_thanks_today_2",
+"texts": {
+"en": "Thank you for your help today"
+},
+"grupa": "thanks_today"
+},
+{
+"phrase_id": "x_hungry_1",
+"texts": {
+"en": "I am very hungry"
+},
+"grupa": "hungry"
+},
+{
+"phrase_id": "x_hungry_2",
+"texts": {
+"en": "I am so hungry"
+},
+"grupa": "hungry"
+},
+{
+"phrase_id": "x_doctor_1",
+"texts": {
+"en": "Can you call the doctor"
+},
+"grupa": "doctor"
+},
+{
+"phrase_id": "x_doctor_2",
+"texts": {
+"en": "Can you call a doctor"
+},
+"grupa": "doctor"
+},
+{
+"phrase_id": "x_doctor_3",
+"texts": {
+"en": "I need a doctor"
+},
+"grupa": "doctor"
+},
+{
+"phrase_id": "x_doctor_4",
+"texts": {
+"en": "Please call a doctor"
+},
+"grupa": "doctor"
+},
+{
+"phrase_id": "x_phone_1",
+"texts": {
+"en": "Where's my phone"
+},
+"grupa": "phone"
+},
+{
+"phrase_id": "x_hot_1",
+"texts": {
+"en": "It's too hot in here"
+},
+"grupa": "hot"
+},
+{
+"phrase_id": "x_hot_2",
+"texts": {
+"en": "It is very hot in here"
+},
+"grupa": "hot"
+},
+{
+"phrase_id": "x_window_1",
+"texts": {
+"en": "Can you open the window"
+},
+"grupa": "window"
+},
+{
+"phrase_id": "x_window_2",
+"texts": {
+"en": "Could you open the window"
+},
+"grupa": "window"
+},
+{
+"phrase_id": "x_repeat_1",
+"texts": {
+"en": "Can you say that again"
+},
+"grupa": "repeat"
+},
+{
+"phrase_id": "x_repeat_2",
+"texts": {
+"en": "Can you repeat that"
+},
+"grupa": "repeat"
+},
+{
+"phrase_id": "x_repeat_3",
+"texts": {
+"en": "Could you repeat that please"
+},
+"grupa": "repeat"
+},
+{
+"phrase_id": "x_not_understand_1",
+"texts": {
+"en": "I do not understand"
+},
+"grupa": "not_understand"
+},
+{
+"phrase_id": "x_sit_up_1",
+"texts": {
+"en": "Can you help me sit up"
+},
+"grupa": "sit_up"
+},
+{
+"phrase_id": "x_sit_up_2",
+"texts": {
+"en": "Please help me sit up"
+},
+"grupa": "sit_up"
+}
+]

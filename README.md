@@ -1,40 +1,133 @@
-# Unsaid
+# Unsaid (未说出口)
 
-**LockedInBober · Voice personalization prototype**
+**LockedInBober · hackathon prototype**
 
-Unsaid aims to help people who can still mouth words after laryngeal surgery take part in conversations. The proposed app reads lip movements, suggests phrases and lets the speaker choose what to say.
+Unsaid reads silent lip movements and says the sentence out loud, in the same language or another one, in the speaker's own voice. It is made for people who can move their lips but cannot speak.
 
-This repository includes a runnable **voice studio**. Start with typed or confirmed text and a recording of your own voice. Generate a new sentence in English, Mandarin or Russian. For English to Mandarin, you can review the translation before generating audio. Camera input and phrase ranking are still separate research work.
+> Research prototype. It is not a medical device and must not be used for emergencies or medical decisions.
 
-- [Team summary and integration contract](voice/SUMMARY.md)
-- [Voice application](voice/unsaid_qwen_v3.py)
-- [User research and visual speech recognition](reaserch/README.md)
+## How it works
 
-## Run locally
+1. The browser records a short silent video. Start and stop with an open palm, a key or a button.
+2. A lip-reading model scores a list of everyday sentences against the lips. Different ways to say the same thing count as one meaning.
+3. If the match is clear, the app speaks at once.
+4. If not, it reads the lips freely, compares similar everyday sentences and ideas from a language model, and shows exactly three options. The person chooses.
+5. The sentence is translated and spoken in the person's voice.
 
-Use Python 3.11 and install FFmpeg and SoX. On macOS with Homebrew run `brew install ffmpeg sox`. On Ubuntu run `sudo apt-get install ffmpeg sox`.
+An optional field, "What were you asked?", helps the app suggest better options.
 
-From the repository root:
+## Languages
+
+| | Lips | Voice |
+|---|---|---|
+| English | yes, strongest | yes |
+| Chinese | yes | yes |
+| Russian | yes | yes |
+| Polish | yes | yes, separate model |
+
+## Results
+
+35 silent phone clips of 4 teammates (30 English, 5 Russian), sentences from our list, no training on their faces:
+
+| | Clips |
+|---|---|
+| Spoken at once | 28 |
+| of these, wrong | 0 |
+| Asked with three options | 7 |
+
+When the app was sure, the median answer time was about 1.5 seconds.
+
+## Parts
+
+| Part | Port | Job |
+|---|---|---|
+| `serwer/app.py` | 8080 | web page and API: `/read`, `/speak`, `/phrases`, `/enroll`, `/confirm`, `/health` |
+| `serwer/worker_flare.py` | 8101 | English lips, list and free sentences |
+| `serwer/worker_multi.py` | 8102 | Chinese, Russian and Polish lips |
+| `serwer/worker_llm.py` | 8103 | suggestions and translation |
+| `voice/unsaid_qwen_v3.py` | 8000 | English, Chinese and Russian voice |
+| `serwer/worker_polski.py` | 8104 | Polish voice |
+| `serwer/web/` | – | the web app and the open palm detector |
+| `serwer/korpus.py` | – | search in a large set of everyday sentences |
+
+All services listen only on the local machine.
+
+## Run it
+
+### Try the interface without a GPU
+
+You need Python and `ffmpeg`. The models and the voice are fake in this mode.
 
 ```bash
-cd voice
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python unsaid_qwen_v3.py
+cd serwer
+pip install -r requirements.txt
+python falszywe.py      # window 1: fake models and voice
+python app.py           # window 2
 ```
 
-Open [Voice Studio](http://127.0.0.1:8000/) on the same machine. Leave the terminal running. Initial model downloads require access to Hugging Face. The app selects CUDA when available and otherwise uses CPU, including on Mac. For a GPU deployment install a compatible CUDA build of PyTorch first.
+Open `http://localhost:8080`. Run the tests with `python test_app.py`.
 
-## Try a conversation
+### Full version
 
-1. Choose a clean 10–15 second recording of your own voice and click **Use my recording**. The file must contain at least six seconds and fit within 15 MB. Only the first 20 seconds are processed.
-2. Enter a different sentence, for example “Could you open the window?” Choose English, click **Generate speech** and press play.
-3. Click **Translate English to Chinese**. Review the Mandarin text, then generate again. To bypass translation, paste Chinese text and select Mandarin.
-4. Save the WAV if needed. Stop the process with Ctrl+C to clear the in-memory profile.
+You need Ubuntu and an NVIDIA GPU. We run it on an RTX 4090 with 48 GB of memory.
 
-To diagnose translation separately, run `python unsaid_qwen_v3.py --test-translation`. If translation fails, check model download access. For audio conversion failures check `ffmpeg -version`.
+1. Create the environments `envs/{app,flare,multivsr,llm,voice,polski}` in one folder (`UNSAID_ROOT`). Package lists are in `serwer/requirements.txt`, `serwer/wdrozenie/` and `voice/requirements.txt`.
+2. Download the models listed below and their code from their authors. We do not copy them here. Put weights in `w/` and code in `code/`. Build the sentence set with `python serwer/korpus.py buduj eng.tsv.bz2 korpus/korpus.npz`, using the English export from Tatoeba.
+3. Start everything:
 
-## Privacy and limitations
+```bash
+export UNSAID_ROOT=/path/to/unsaid
+export UNSAID_GLOS=demo
+export UNSAID_PROBKA_GLOSU=/path/to/voice.wav   # your own voice, 10–15 s
+bash serwer/start.sh
+```
 
-Use only recordings you have permission to use. Keep this single-user demo on localhost. Anyone with access to the server can replace or use the active profile. A remote deployment processes voice data on that machine. Generated speech may sound different from the speaker. Always confirm the wording and translation before playback.
+4. Optional: prepare the audio in advance, so that sentences play at once.
+
+```bash
+$UNSAID_ROOT/envs/app/bin/python serwer/app.py prepare --voice demo --lang zh en ru pl
+```
+
+A browser allows the camera only on `localhost` or `https`. For a remote server use an SSH tunnel to port 8080.
+
+## Models and data
+
+"To check" means we could not confirm the licence from the files we have.
+
+| What | Used for | Licence |
+|---|---|---|
+| FLARE | English lips | code MIT; weights MIT according to our notes |
+| fairseq | runs FLARE | MIT |
+| MultiVSR | Russian and Polish lips | to check, none stated according to our notes |
+| VTP | visual features for MultiVSR | to check |
+| CNVSRC 2025 baseline | Chinese lips | research use only, commercial limits; weights to check |
+| USR 2 preprocessing | cutting out the mouth | to check |
+| MediaPipe | face points and open palm | to check |
+| Qwen3.5-4B | suggestions, scoring, translation | to check |
+| Qwen2.5-1.5B | fast search for free sentences | to check |
+| Qwen3-TTS 0.6B | voice | Apache 2.0 according to our notes |
+| Chatterbox Multilingual | Polish voice | MIT according to our notes |
+| OPUS-MT en-zh | backup translation | to check |
+| Tatoeba English sentences | everyday sentences | CC BY 2.0 FR, credit: [tatoeba.org](https://tatoeba.org) |
+
+Some parts do not allow commercial use. Check every licence before using Unsaid outside research.
+
+## Privacy
+
+- The microphone is not used while reading lips.
+- The video is sent to the server only to read the sentence. The file is deleted right after that, also after an error.
+- These stay on the server: sentence lists, generated audio, the voice sample, technical logs, and lip features if you teach the app a sentence. Lip features are not a video.
+- Use only your own voice, or a voice whose owner agreed.
+- `app.py` has no login. Do not open it to the internet.
+- Never commit `dane/`, `logi/`, videos, voice samples or keys.
+
+## More
+
+- Project description: [English](docs/opis-en.md), [中文](docs/opis-zh.md)
+- [Voice studio](voice/README.md)
+- [User research and lip-reading research](reaserch/README.md)
+- Built with help from Claude Code
+
+## Team
+
+LockedInBober

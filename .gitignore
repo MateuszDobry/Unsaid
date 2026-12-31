@@ -1,0 +1,14 @@
+dane/
+logi/
+__pycache__/
+*.pem
+*.key
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.webm
+*.log
+.env
+srodowisko.sh

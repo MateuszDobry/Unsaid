@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f2">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Unsaid</title>
+  <link rel="icon" href="data:,">
+  <style>
+/* Calm and clinical: white ground, one petrol colour, red only while recording. */
+:root{--bg:#fff;--ink:#12212b;--second:#0b5a68;--soft:#51626d;--panel:#eff3f5;--line:#d5dde1;--accent:#0b5a68;--rec:#c4302b;
+ --field:#eff3f5;--fieldInk:var(--ink);--edge:var(--line);--btn:var(--accent);--btnInk:#fff;--g:clamp(20px,3.2vw,60px);
+ --type:"Segoe UI Variable Display","SF Pro Display",-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ --text:"Segoe UI Variable Text","SF Pro Text",-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:light}
+body[data-state=recording]{--btn:var(--rec)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.45 var(--text);overflow-x:clip}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}button{touch-action:manipulation}
+button:disabled,select:disabled{cursor:default}
+:focus-visible{outline:3px solid #2f8fd0;outline-offset:3px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(12px,2.2vh,24px) var(--g)}
+.brand{display:flex;align-items:baseline;gap:12px;font:650 clamp(26px,2.1vw,34px)/1.1 var(--type);letter-spacing:-.025em}
+.brand small{font:500 .52em/1 var(--text);letter-spacing:.04em;color:var(--soft)}
+.tools{display:flex;gap:4px}
+.tools button{border:0;background:none;padding:10px 14px;min-height:44px;font-weight:600;border-radius:12px}
+.tools button:hover:enabled{background:var(--panel)}
+.tools button:disabled{opacity:.45}
+
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,4.6vw,88px);padding-inline:var(--g);align-items:stretch}
+.view{display:flex;flex-direction:column;gap:clamp(12px,2vh,20px)}
+.monitor{position:relative;flex:1;min-height:240px;overflow:hidden;isolation:isolate;background:#13252e;color:#fff;border-radius:20px}
+body[data-state=recording] .monitor{box-shadow:0 0 0 4px var(--rec)}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:-1}
+#wave{display:none}
+#cover{position:absolute;inset:0;display:grid;place-items:center;background:#13252e}#cover svg{height:62%;fill:none;stroke:#7d98a5;stroke-width:1.5;stroke-linecap:round}
+#cover{display:flex;justify-content:center;align-items:center}#cover svg{width:116%;max-width:none;flex:none}
+.hud{position:absolute;inset:18px 22px auto;display:flex;justify-content:space-between;gap:10px}
+#state,#clock,#camera{background:#0d1b22cc;color:#fff;border:0;border-radius:10px;padding:7px 13px;font:600 15px/1.35 var(--text);font-variant-numeric:tabular-nums}
+body[data-state=recording] #state{background:var(--rec)}
+#camera{position:absolute;left:22px;bottom:22px;min-height:44px}
+#camera:hover:enabled{background:#24414e}
+#camera:disabled{opacity:0}
+#rates{position:absolute;right:22px;bottom:22px;display:grid;gap:6px;justify-items:end}
+#fps,#clipFps{display:none}
+#fps.low,#clipFps.low{display:block;background:#ffe08a;color:#3d2500;border-radius:10px;padding:6px 11px;font:600 14px/1.3 var(--text)}
+#progress{position:absolute;left:0;bottom:0;height:6px;background:var(--rec);width:0}
+#palm{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+ background:radial-gradient(closest-side,#0d1b22e6 80%,transparent 81%),conic-gradient(#7fd0de calc(var(--p,0)*1%),#ffffff4d 0)}
+#palm svg{width:66px;height:66px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.languages{display:flex;align-items:flex-end;gap:10px}
+label{display:flex;flex-direction:column;flex:1;gap:5px;font-weight:550;font-size:15px}
+.languages label{color:var(--soft)}
+input,select,textarea{width:100%;min-height:48px;padding:9px 14px;border:1px solid transparent;border-radius:12px;background:var(--field);color:var(--fieldInk);font-size:17px;font-weight:550}
+main :is(select,input):hover:enabled{border-color:#9fb1ba}
+.languages select{font-size:18px;font-weight:600}
+main :is(select,input):disabled{opacity:.6}
+#asked::placeholder{color:var(--soft);font-weight:450;opacity:1}
+#swap{flex:none;width:46px;height:48px;border:0;background:none;font-size:22px;color:var(--soft);border-radius:12px;padding:0}
+#swap:hover:enabled{background:var(--panel);color:var(--ink)}#swap:disabled{opacity:.4}
+#askedLabel{flex:none}
+#askedLabel span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.reply{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(16px,3vh,34px)}
+#steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:16px;font-weight:550;color:var(--soft)}
+#steps li{border-top:4px solid var(--line);padding-top:10px}
+body[data-state=recording] #steps li:nth-child(1){border-color:var(--rec);color:var(--ink)}
+body:is([data-state=thinking],[data-state=choosing],[data-state=speaking],[data-state=blocked]) #steps li:nth-child(1),
+body:is([data-state=thinking],[data-state=choosing],[data-state=speaking],[data-state=blocked]) #steps li:nth-child(2),
+body:is([data-state=speaking],[data-state=blocked]) #steps li:nth-child(3){border-color:var(--accent);color:var(--ink)}
+#message{margin-block:auto}
+h1{font:650 clamp(42px,min(4.9vw,9vh),88px)/1.05 var(--type);letter-spacing:-.035em;text-wrap:balance}
+h1[lang=zh]{line-height:1.2;letter-spacing:0}
+#zh{font-size:clamp(27px,min(2.7vw,5.2vh),50px);line-height:1.3;font-weight:600;color:var(--second);margin-top:14px}
+#spoken{font:600 clamp(27px,min(2.8vw,5.2vh),50px)/1.18 var(--type);color:var(--second);margin-top:14px}
+#zh:empty,#hint:empty{display:none}
+#hint{font-size:clamp(17px,1.25vw,21px);margin-top:16px;max-width:34em;color:var(--soft)}
+#hint.error{font-weight:600;color:#a3261f}
+#message.long h1{font-size:clamp(34px,min(3.9vw,6.8vh),70px)}
+#message.long :is(#zh,#spoken){font-size:clamp(25px,min(2.4vw,4.4vh),44px)}
+#message.verylong{max-height:56vh;overflow-y:auto}
+#message.verylong h1{font-size:clamp(26px,min(2.7vw,4.4vh),48px);line-height:1.12}
+#message.verylong :is(#zh,#spoken){font-size:clamp(21px,min(1.9vw,3.5vh),34px)}
+
+#actions{display:flex;gap:12px;padding-bottom:4px}
+#action,#cancel{min-height:clamp(60px,9vh,84px);border-radius:16px;border:0;display:flex;align-items:center;gap:16px;font:600 clamp(20px,1.55vw,27px)/1.1 var(--type);padding:12px 26px}
+#action{flex:1;background:var(--btn);color:var(--btnInk);transition:transform .12s}
+#action:hover:enabled{filter:brightness(1.15)}
+#action:active,#cancel:active,#choices button:active{transform:scale(.985)}
+#cancel{background:none;box-shadow:inset 0 0 0 1.5px var(--edge)}
+#cancel:hover:enabled{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.recordDot{flex:none;width:24px;height:24px;border-radius:50%;background:#fff}
+body[data-state=recording] .recordDot{border-radius:4px;background:#fff}
+body[data-state=blocked] .recordDot{border-radius:0;clip-path:polygon(8% 0,100% 50%,8% 100%)}
+body[data-state=off] .recordDot{display:none}
+#action.teach .recordDot{border-radius:4px}
+kbd{font:600 15px/1.3 var(--text);border-radius:8px;padding:4px 10px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.8}
+#action kbd{margin-left:auto}
+body[data-device=phone] #actions kbd{display:none}
+
+#choices{display:grid;gap:12px;margin-top:20px}
+#choices button{display:flex;align-items:center;gap:18px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);padding:clamp(11px,1.9vh,20px) 20px;font:600 clamp(21px,min(1.8vw,3.6vh),33px)/1.2 var(--type)}
+#choices button:hover{border-color:var(--accent);background:#eef6f7}
+#choices kbd{flex:none;width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:#fff;box-shadow:none;opacity:1;font:650 20px/1 var(--type)}
+#choices small{display:block;margin-top:4px;font:600 .72em/1.3 var(--text);color:var(--second)}
+#choices small.other{color:inherit}
+#choices small:empty,form p:empty{display:none}
+#choices.tight{gap:9px;max-height:52vh;overflow:auto}
+#choices.tight button{font-size:clamp(18px,1.6vw,27px);padding-block:10px}
+body[data-state=choosing] h1{font-size:clamp(32px,min(3.6vw,6vh),62px)}
+body[data-state=choosing] #zh{font-size:clamp(20px,1.7vw,30px);margin-top:4px}
+body[data-state=choosing] #hint{font-size:16px;margin-top:12px}
+
+footer{display:flex;justify-content:space-between;gap:20px;padding:clamp(10px,1.8vh,18px) var(--g);font-size:14px;color:var(--soft)}
+#counter{display:none}#service{text-align:right}#service[data-link=down]{font-weight:700}
+
+dialog{width:min(94%,580px);max-height:92vh;max-height:92dvh;margin:auto;border:0;border-radius:22px;padding:clamp(20px,2.6vw,32px);background:#fff;color:var(--ink);box-shadow:0 24px 80px #0d1b2240;overscroll-behavior:contain}
+dialog::backdrop{background:#0d1b2299}
+form{display:flex;flex-direction:column;gap:16px}
+form p{font-size:15px}
+h2{font:650 30px/1.15 var(--type);letter-spacing:-.02em}h3{font:600 18px/1.2 var(--type)}
+dialog button{min-height:46px;padding:10px 18px;border:0;border-radius:14px;background:var(--panel);color:var(--ink);font-weight:600}
+dialog button:hover:enabled{background:#e0e8ec}dialog button:disabled{opacity:.5}
+dialog :is(.row [type=submit],#usePhrase,#train){background:var(--accent);color:#fff}
+dialog :is(.row [type=submit],#usePhrase,#train):hover:enabled{background:#08454f}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row{display:flex;justify-content:space-between;gap:12px;position:sticky;bottom:-2px;background:#fff;padding-block:6px}
+#captureSettings p{margin-top:7px}
+#phraseSample{background:var(--panel);border-radius:16px;padding:20px}
+#sourceSample{font:650 27px/1.15 var(--type)}#chineseSample{font-size:24px;font-weight:600;color:var(--second);margin-top:6px}#otherSample:not(:empty){font-size:18px;font-weight:550;margin-top:6px}
+#palmLabel,.agreement{flex-direction:row;align-items:center;gap:12px;font-size:16px}
+#palmLabel input,.agreement input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent)}
+#voiceChecks{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}
+#voiceChecks .available{background:#dcebee}
+#training summary{cursor:pointer;font-weight:600;min-height:44px;display:list-item;padding-block:10px}
+#training>*+*{margin-top:12px}#train{width:100%}
+
+@media(max-height:860px) and (min-width:851px){.reply{gap:14px}h1{font-size:clamp(38px,min(4.5vw,8.4vh),70px)}#action,#cancel{min-height:62px}.languages select,#asked{min-height:44px;padding-block:6px}.view{gap:10px}footer{padding-block:9px}}
+@media(max-height:640px) and (min-width:851px){#steps{display:none}}
+@media(max-width:850px){
+ :root{--g:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--dock:calc(88px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:var(--dock)}
+ body{padding:env(safe-area-inset-top) 0 var(--dock)}
+ header{padding-block:6px;gap:6px}.brand{font-size:27px}.brand small{display:none}
+ .tools{gap:0}.tools button{padding:8px 9px;font-size:15px}
+ main{display:flex;flex-direction:column;gap:16px}
+ .view{gap:12px}
+ .monitor{flex:none;min-height:0;height:clamp(180px,calc(100dvh - 470px),560px);border-radius:18px}
+ .hud{inset:12px 14px auto}#state,#clock,#camera{font-size:14px;padding:7px 11px}
+ #camera{left:14px;bottom:18px}#rates{right:14px;bottom:18px}
+ #palm{width:112px;height:112px;margin:-56px}#palm svg{width:50px;height:50px}
+ .languages{gap:6px}.languages label{font-size:13px;gap:3px}
+ .languages select{font-size:19px;min-height:46px;padding:8px 11px}#swap{width:42px;height:46px;font-size:24px}
+ #asked{min-height:46px;font-size:16px}
+ .reply{gap:12px;flex:1}
+ #steps{font-size:14px;gap:6px}#steps li{padding-top:6px;border-width:3px}
+ h1{font-size:clamp(30px,8.8vw,46px)}#zh,#spoken{font-size:clamp(23px,6.6vw,34px);margin-top:6px}
+ #hint{font-size:16px;margin-top:8px;line-height:1.35}
+ #message{margin-block:auto}#message.long h1{font-size:clamp(27px,7.6vw,38px)}#message.long :is(#zh,#spoken){font-size:clamp(21px,5.8vw,28px)}
+ #message.verylong{max-height:none;overflow:visible}#message.verylong h1{font-size:25px}#message.verylong :is(#zh,#spoken){font-size:20px}
+ #actions{position:fixed;inset:auto 0 0;z-index:4;padding:10px var(--g) calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+ #action,#cancel{min-height:64px;justify-content:center;font-size:23px;border-radius:20px;padding:10px 18px}
+ #cancel{flex:1}#action:not([hidden])+#cancel{flex:none;font-size:18px}
+ footer{flex-direction:column;gap:2px;font-size:13px;padding:8px var(--g)}#service{text-align:left}
+ body:not([data-state=ready],[data-state=off]) :is(footer,#askedLabel){display:none}
+ body[data-state=choosing] .languages{display:none}
+ body[data-state=choosing] .monitor{height:clamp(96px,22dvh,240px)}
+ body[data-state=choosing] h1{font-size:30px}body[data-state=choosing] #zh{font-size:19px}
+ #choices,#choices.tight{gap:9px;margin-top:12px;max-height:none;overflow:visible}
+ #choices button,#choices.tight button{font-size:clamp(19px,5.4vw,24px);gap:13px;min-height:60px;padding:10px 14px;border-radius:18px}
+ #choices kbd{width:36px;height:36px;font-size:18px}
+ h2{font-size:26px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body{padding-bottom:0}main{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;padding-right:var(--g)}
+ .monitor,body[data-state=choosing] .monitor{height:56dvh;flex:none;border-radius:18px}
+ #steps,#askedLabel,footer{display:none}#actions{position:static;padding:0 0 10px}#action,#cancel{min-height:50px}
+ h1{font-size:32px}#zh,#spoken{font-size:23px}#hint{font-size:14px;margin-top:6px}.reply{padding:0;gap:8px}
+ #choices button,#choices.tight button{min-height:46px;font-size:18px;padding-block:6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span>Unsaid</span><small lang="zh-Hans">未说出口</small></div>
+    <div class="tools">
+      <button id="typeBtn" disabled>Type</button><button id="library" disabled>Phrases</button>
+      <button id="settings" disabled>Settings</button>
+    </div>
+  </header>
+  <main>
+    <section class="view">
+      <div class="monitor">
+        <div id="cover"><canvas id="wave" width="1000" height="460" aria-hidden="true"></canvas><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="60" rx="34" ry="45" stroke-dasharray="3 5"/><path d="M46 79C52 75 57 75 60 77C63 75 68 75 74 79C67 86 53 86 46 79ZM46 79C54 80 66 80 74 79"/></svg></div>
+        <video id="preview" muted autoplay playsinline aria-label="Mirrored camera preview"></video>
+        <div class="hud">
+          <span id="state" role="status">Starting</span>
+          <span id="clock" hidden>0.0 / 8 s</span>
+        </div>
+        <div id="rates"><span id="fps"></span><span id="clipFps"></span></div>
+        <button id="camera" disabled>Turn camera off</button>
+        <div id="palm" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 11V6a1.5 1.5 0 0 0-3 0v4V4a1.5 1.5 0 0 0-3 0v6V5a1.5 1.5 0 0 0-3 0v8.5L6.8 11a1.6 1.6 0 0 0-2.6 1.9l3.6 5.7A5.5 5.5 0 0 0 12.500 21H13a5 5 0 0 0 5-5z"/></svg></div>
+        <div id="progress"></div>
+      </div>
+      <div class="languages">
+        <label>My lips speak<select id="input" disabled></select></label>
+        <button id="swap" disabled title="Swap languages" aria-label="Swap languages">⇄</button>
+        <label>The voice speaks<select id="output" disabled></select></label>
+      </div>
+      <label id="askedLabel"><span>What were you asked?</span><input id="asked" list="questions" maxlength="300" autocomplete="off" placeholder="What were you asked? (optional)"></label>
+      <datalist id="questions"><option value="Do you need anything?"><option value="Are you in pain?"><option value="How are you feeling?"><option value="Is there anyone we should contact?"><option value="Are you comfortable?"><option value="Any questions?"></datalist>
+    </section>
+    <section class="reply">
+      <ol id="steps"><li>Move your lips</li><li>Read</li><li>Speak</li></ol>
+      <div id="message" aria-live="polite">
+        <h1 id="line">Starting camera…</h1>
+        <p id="spoken" hidden></p>
+        <p id="zh" lang="zh-Hans"></p>
+        <div id="choices" hidden></div>
+        <p id="hint"></p>
+      </div>
+      <div id="actions">
+        <button id="action" disabled><i class="recordDot" aria-hidden="true"></i><span id="actionText">Start recording</span><kbd>Space</kbd></button>
+        <button id="cancel" hidden>Cancel <kbd>Esc</kbd></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span id="privacy"><strong id="testMode" hidden>Test mode · </strong><span id="policy">Microphone off · Silent video goes to the server.</span></span>
+    <span id="counter">Reads <strong id="reads">0</strong> &nbsp; Played <strong id="count">0</strong></span>
+    <div id="service" role="status">Connecting…</div>
+  </footer>
+
+  <dialog id="typePanel" aria-labelledby="typeTitle">
+    <form id="typeForm">
+    <h2 id="typeTitle">Type to speak</h2>
+    <p>Use a local browser voice. This text stays on your device.</p>
+    <label>Language<select id="typeLang"></select></label>
+    <label>Message<textarea id="draft" rows="3" maxlength="280" required></textarea></label>
+    <p id="typeNote" role="status"></p>
+    <div class="row"><button id="typeClose" type="button">Cancel</button><button type="submit">Show &amp; speak</button></div>
+    </form>
+  </dialog>
+  <dialog id="panel" aria-labelledby="settingstitle">
+    <form id="form">
+      <h2 id="settingstitle">Session settings</h2>
+      <div id="captureSettings">
+        <label>Camera mode<select id="captureSize">
+          <option value="auto">Auto · 30 fps preferred</option>
+          <option value="720">1280 × 720 · 30 fps preferred</option>
+          <option value="480">640 × 480 · 30 fps preferred</option>
+        </select></label>
+        <p id="cameraStats"></p>
+        <p id="ratePolicy"></p>
+      </div>
+      <div class="pair">
+        <label>Person ID<input id="person" value="demo" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,39}" autocomplete="off"></label>
+        <label>Voice ID<input id="voice" value="demo" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,39}" autocomplete="off"></label>
+      </div>
+      <p>Start IDs with an English letter or digit. Use up to 40 letters, digits, hyphens or underscores.</p>
+      <label id="palmLabel"><input type="checkbox" id="palmOn" checked>Start and stop with an open palm</label>
+      <label hidden>Last question (optional)<input id="question" placeholder="Context for the next clip only" maxlength="300" autocomplete="off"></label>
+      <div class="voiceTest">
+        <h3>Check browser voices</h3>
+        <p>The server speaks all languages. Browser voices are only a backup.</p>
+        <div id="voiceChecks"></div>
+        <p id="voiceNote" role="status"></p>
+      </div>
+      <p>The server processes video temporarily. New choices can be saved to the profile and generated audio can be cached.</p>
+      <div class="row"><button id="discard" type="button">Cancel</button><button type="submit">Apply</button></div>
+    </form>
+  </dialog>
+  <dialog id="phrasePanel" aria-labelledby="phrasestitle">
+    <form id="trainingForm">
+      <h2 id="phrasestitle">Phrase list</h2>
+      <label id="phraseLabel">Select a sentence<select id="trainingPhrase" required></select></label>
+      <div id="phraseSample">
+        <p id="sourceSample"></p>
+        <p id="chineseSample" lang="zh-Hans"></p><p id="otherSample"></p>
+      </div>
+      <button id="usePhrase" type="button">Speak this phrase</button>
+      <p id="listNote" role="status"></p>
+      <details id="training">
+        <summary>Teach a phrase</summary>
+        <p id="trainNote"></p>
+        <label class="agreement"><input type="checkbox" id="agree">I agree to send one training example for this profile.</label>
+        <button type="submit" id="train" disabled>Record training example</button>
+      </details>
+      <div class="row"><button id="reload" type="button">Refresh list</button><button id="closeList" type="button">Close</button></div>
+    </form>
+  </dialog>
+  <noscript>Enable JavaScript in Chrome to use Unsaid.</noscript>
+  <script>
+'use strict';
+// Native MediaRecorder stream. The same origin serves both the page and the API.
+const el = id => document.getElementById(id);
+const preview = el('preview');
+const phone = matchMedia('(pointer:coarse)').matches ||
+  (navigator.maxTouchPoints>0 && Math.min(screen.width,screen.height)<=900);
+const securePage = window.isSecureContext && ['http:','https:'].includes(location.protocol);
+const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+document.body.dataset.device=phone?'phone':'laptop';
+const guide=(touch,keys)=>phone?touch:keys;
+const languages = {en:'English', zh:'中文', ru:'Русский', pl:'Polski'};
+const locale = {en:'en-US', zh:'zh-CN', ru:'ru-RU', pl:'pl-PL'};
+for (const id of ['input','output','typeLang']) {
+  for (const [value,name] of Object.entries(languages)) el(id).add(new Option(name,value));
+}
+
+const testText = {en:'I need some water',zh:'我想喝水',pl:'Chce mi się pić',ru:'Я хочу пить'};
+const validId = value => /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(value);
+const errors = {
+  no_face:'No face found. Face the camera in good light.',
+  too_short:'The clip was too short. Record at least one second.',
+  too_long:'Use a shorter sentence, up to 8 seconds.',
+  bad_video:'The server could not read this recording.',
+  server:'The reading service is unavailable.',
+  bad_request:'Check the profile IDs and try a fresh recording.',
+  confirm:'Selection was not confirmed. Please record again.',
+  speak:'The server could not produce this sentence.',
+  enroll:'The server could not process this training example.',
+  fps:'The recorded clip is below 25 fps. Add light in front of you or change Camera mode in Settings.',
+  previewSlow:'The preview is below 25 fps. This server cannot check the clip. Try the updated test launcher.',
+  offline:'Cannot reach the reading service. Check the connection.',
+  train_first:'Open Phrases and teach at least three different phrases in this language first.',
+  multiple_faces:'Only one person should be in view.',
+  no_motion:'No clear movement. Face the camera and try again.',
+  invalid:'Unexpected server response. Nothing was spoken.',
+  voice:'No local browser voice for this language. Check Settings or choose another voice language.',
+  playback:'Playback failed. Check the speaker and browser voice in Settings.',
+  recording:'Cannot capture video. Check the camera permission in your browser.',
+  format:'This browser could not record MP4 or WebM. Try Safari on iPhone or Chrome on Android.',
+  timeout:'The server did not respond in time.'
+};
+const stateLabels = {starting:'Starting',off:'Camera off',ready:'Ready',recording:'Recording',
+                     thinking:'Thinking',choosing:'Choosing',speaking:'Speaking',blocked:'Audio paused',unsafe:'HTTPS required'};
+const textOK = t => typeof t === 'string' && t.trim().length > 0;
+const voiceEngine = window.speechSynthesis;
+let palmModel=null;
+const palmReady=()=>!!palmModel&&el('palmOn').checked;
+let state='starting', stream=null, readCount=0, completed=0, turn=null, phrases=[], dictionaryVersion=0;
+let profile={person:'demo',voice:'demo',question:''};
+let activeAudio=null, voiceTask=null, speechRef=null, screenTimer=null, captureGeneration=0;
+let sampleFrame=null, fps=null, lastPresented=0, lastTime=0;
+let clipFps=null, fpsMode='legacy', captureSize='auto';
+const minimumFPS=25;
+let connection='pending', localMode=false, localVoice='', examples={};
+function service(){
+  const trained=Object.values(examples[el('input').value]||{}).filter(n=>n>0).length;
+  el('service').textContent=connection==='pending'?'Connecting…':connection==='down'?'Phrase list offline · Type available':
+    localMode?'Local practice · '+trained+' trained · '+localVoice:fpsMode==='test'?'Test server · Simulated responses':'Team server · '+phrases.length+' phrases';
+  el('service').dataset.link=connection;
+  el('testMode').hidden=true;
+  el('policy').textContent=localMode?'Microphone off · This session keeps examples in memory. Choose a phrase before playback.':
+    'Microphone off · Clips go to the server. Sure answers play immediately.';
+}
+function drawWave(){
+ const cv=el('wave'), c=cv.getContext('2d');
+ c.clearRect(0,0,1000,460);
+ for(let j=0;j<37;j++){
+   c.beginPath(); c.lineWidth=1.65; c.strokeStyle='rgba(255,111,85,.87)';
+   for(let x=0;x<=1000;x+=2){
+     const u=x/1000, q=j/36;
+     const y=230+Math.pow(Math.sin(Math.PI*u),1.6)*(126*Math.sin(13*u+q*3.8)+57*Math.cos(u*6-q*3))+10*Math.sin(x/50+q);
+     c.lineTo(x,y);
+   }
+   c.stroke();
+ }
+}
+drawWave();
+
+function displayRates(){
+  const track=stream?.getVideoTracks()[0];
+  const info=track?.getSettings()||{};
+  const size=preview.videoWidth?preview.videoWidth+' × '+preview.videoHeight:'';
+  const value=n=>Number.isFinite(n)&&n>0?n.toFixed(1)+' fps':'—';
+  el('fps').textContent=track && fps?'Preview '+value(fps):'';
+  el('fps').title=size;
+  el('fps').classList.toggle('low',!!fps&&fps<minimumFPS);
+  el('clipFps').textContent=clipFps?'Clip '+value(clipFps):'';
+  el('clipFps').classList.toggle('low',!!clipFps&&clipFps<minimumFPS);
+  el('testMode').hidden=true;
+  el('cameraStats').textContent=track?
+    [track.label,size,'Track setting '+value(info.frameRate),'Preview '+value(fps),'Last clip '+value(clipFps)].filter(Boolean).join(' · '):
+    'Camera off';
+  el('ratePolicy').textContent=fpsMode==='test'?'Test mode accepts slow clips. Live recognition and training require 25 fps.':
+    fpsMode==='strict'?'The server checks the recorded video. Minimum 25 fps.':'This server uses the preview estimate. Minimum 25 fps.';
+}
+const labels=()=>({lang:el('input').value,out:el('output').value});
+const valid = t => turn === t && !t.controller.signal.aborted;
+
+function message(main, chinese='', hint='', error=false, lang='en'){
+  shown=null;
+  el('spoken').hidden=true;
+  el('spoken').textContent='';
+  el('message').className='';
+  el('line').textContent=main;
+  el('line').lang=lang;
+  el('zh').textContent=chinese;
+  el('hint').textContent=hint;
+  el('hint').classList.toggle('error', error);
+}
+function needsExamples(){
+  return localMode && connection==='up' && Object.keys(examples[labels().lang]||{}).length<3;
+}
+function actionLabel(){
+  const teach=state==='ready'&&needsExamples();
+  el('actionText').textContent=teach?'Teach a phrase':state==='blocked'?'Play answer':state==='off'?'Enable camera':
+    state==='recording'?guide('Stop','Finish recording'):guide('Start','Start recording');
+  el('action').classList.toggle('teach',teach);
+}
+function change(next){
+  clearTimeout(screenTimer);
+  state=next;
+  document.body.dataset.state=next;
+  el('state').textContent=stateLabels[next];
+  const idle=next==='ready'||next==='off';
+  el('typeBtn').disabled=!idle;
+  el('swap').disabled=!idle;
+  el('cover').hidden=!!stream;
+  service();
+  const rec=next==='recording';
+  for(const id of ['input','output','library','settings','camera','asked']) el(id).disabled=!idle;
+  el('camera').textContent=stream?'Turn camera off':'Enable camera';
+  el('clock').hidden=!rec;
+  if(!rec) el('progress').style.width='0';
+  if(next!=='choosing') el('choices').replaceChildren();
+  el('choices').hidden=next!=='choosing';
+  el('action').hidden=!(idle||rec||next==='blocked');
+  el('action').disabled=false;
+  actionLabel();
+  el('cancel').hidden=idle||next==='starting'||next==='unsafe';
+  el('cancel').firstChild.textContent=next==='speaking'?'Stop ':'Cancel ';
+  el('camera').hidden=next==='unsafe'||next==='off';
+  el('actions').hidden=next==='unsafe'||next==='starting';
+}
+function ready(){
+  if(!securePage){
+    change('unsafe');
+    message('Open with HTTPS','请使用安全连接','Use the team’s secure link on your phone. On the laptop, open the app on localhost.',true);
+    return;
+  }
+  change(stream?'ready':'off');
+  if(stream && needsExamples())
+    message('Teach three phrases','先录入三句话','Record three different sentences, one at a time. Use the same speaker and language.');
+  else if(stream) message('Say it silently.','请无声说一句话',guide(palmReady()?'Show an open palm or tap Start, and again to finish.':'Keep your face in view. Tap Start, then Stop.',palmReady()?'Show an open palm or press Space to start, and again to finish.':'Keep your face in view. Press Space to start and again to finish.'));
+  else message('Your words, out loud.','让你的话被听见','Turn on the camera, choose a phrase or type a message.');
+}
+function releaseMedia(){
+  if (activeAudio) {
+    activeAudio.pause();
+    const url=activeAudio.src;
+    activeAudio.removeAttribute('src');
+    if(url.startsWith('blob:')) URL.revokeObjectURL(url);
+    activeAudio=null;
+  }
+  if(voiceTask) voiceTask();
+  if(voiceEngine) voiceEngine.cancel();
+  speechRef=null;
+}
+function clearTurn(){
+  const old=turn;
+  turn=null;
+  if(old){
+    clearTimeout(old.stopTimer);
+    clearTimeout(old.guard);
+    cancelAnimationFrame(old.anim);
+    old.controller.abort();
+    if(old.recorder?.state==='recording') old.recorder.stop();
+    old.parts.length=0;
+  }
+  releaseMedia();
+}
+function cancel(){
+  clearTurn();
+  profile.question='';
+  el('question').value='';
+  ready();
+}
+function fail(t,code){
+  if(!valid(t))return;
+  clearTurn();ready();
+  message('Please try again','请重试',errors[code]||errors.server,true);
+}
+function complete(t,note){
+  if(!valid(t))return;
+  clearTurn();
+  if(!t.manual)el('asked').value='';
+  el('count').textContent=String(++completed);
+  change(stream?'ready':'off');
+  el('hint').textContent=note || (!stream?'Playback complete.':guide('Tap Start for the next sentence.','Press Space for the next sentence. Esc clears the screen.'));
+  screenTimer=setTimeout(ready,20000);
+}
+
+// The display cadence does not establish the rate of the encoded video.
+function monitor(generation){
+  fps=null;
+  sampleFrame=null;
+  lastTime=lastPresented=0;
+  function sample(now,meta){
+    if(generation!==captureGeneration||!stream)return;
+    const frame={time:meta?.mediaTime ?? preview.currentTime,
+      count:meta?.presentedFrames ?? preview.getVideoPlaybackQuality?.()?.totalVideoFrames ?? preview.webkitDecodedFrameCount};
+    if(frame.time<lastTime || frame.count<lastPresented){
+      sampleFrame=null;lastTime=lastPresented=0;
+    }
+    if(frame.time>lastTime && frame.count>lastPresented){
+      lastTime=frame.time;
+      lastPresented=frame.count;
+      if(state==='recording'){
+        if(!turn.first)turn.first=frame;
+        turn.last=frame;
+      }
+      if(!sampleFrame) sampleFrame=frame;
+      const elapsed=frame.time-sampleFrame.time;
+      if(elapsed>=.85){
+        fps=(frame.count-sampleFrame.count)/elapsed;
+        sampleFrame=frame;
+        displayRates();
+      }
+    }
+    if(preview.requestVideoFrameCallback)preview.requestVideoFrameCallback(sample);
+    else requestAnimationFrame(sample);
+  }
+  sample(performance.now());
+}
+function cameraOff(){
+  ++captureGeneration;
+  clearTurn();
+  const old=stream;
+  stream=null;
+  old?.getTracks().forEach(track=>track.stop());
+  preview.srcObject=null;
+  fps=null;clipFps=null;
+  displayRates();
+  profile.question='';
+  el('question').value='';
+  ready();
+}
+async function cameraOn(){
+  if(!securePage)return ready();
+  change('starting');
+  message('Starting camera…','启动摄像头','Allow camera access in your browser. The microphone stays off.');
+  const generation=++captureGeneration;
+  try{
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('unsupported');
+    const sizes=captureSize==='auto'?[[1280,720],[640,480]]:captureSize==='720'?[[1280,720]]:[[640,480]];
+    const profiles=phone&&captureSize==='auto'?
+      [{facingMode:'user',width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30},resizeMode:{ideal:'none'}}]:
+      [{min:25,ideal:30,max:30},{ideal:30,max:30}].flatMap(frameRate=>sizes.map(([w,h])=>({
+        width:{exact:w},height:{exact:h},frameRate,
+        facingMode:{ideal:'user'},resizeMode:{ideal:'none'}})));
+    for(const video of profiles){
+      try{
+        const result=await navigator.mediaDevices.getUserMedia({audio:false,video});
+        if(generation!==captureGeneration){result.getTracks().forEach(t=>t.stop());return}
+        stream=result;
+        break;
+      } catch(e) { if(e.name!=='OverconstrainedError'||video===profiles[profiles.length-1])throw e; }
+    }
+    const track=stream.getVideoTracks()[0];
+    track.onended=()=>{
+      if(generation!==captureGeneration)return;
+      cameraOff();
+      message('Camera disconnected','摄像头已断开',errors.recording,true);
+    };
+    preview.srcObject=stream;
+    preview.onresize=()=>{
+      if(generation===captureGeneration)preview.parentNode.classList.toggle('upright',preview.videoHeight>preview.videoWidth);
+    };
+    await preview.play();
+    if(generation!==captureGeneration)return;
+    preview.onresize();
+    ready();monitor(generation);
+  }catch(e){
+    if(generation!==captureGeneration)return;
+    cameraOff();
+    const detail=e.message==='unsupported'?'Use a browser with camera recording support. Try Safari on iPhone or Chrome on Android.':
+          e.name==='NotAllowedError'?'Allow camera access in your browser and device settings, then try again.':
+          e.name==='OverconstrainedError'?'Choose Auto in Settings or use a camera with 640 × 480 or 1280 × 720.':
+          'Close other camera apps, then tap Enable camera to retry.';
+    message('Check your camera','请检查摄像头',detail,true);
+  }
+}
+function startRecorder(){
+  // Keep the original track, dimensions and orientation. Only the preview is mirrored.
+  const webm=['video/webm;codecs=vp8','video/webm'];
+  const mp4=['video/mp4','video/mp4;codecs=avc1.42E01E'];
+  const types=appleMobile?[...mp4,...webm]:[...webm,...mp4];
+  const canCheck=typeof MediaRecorder.isTypeSupported==='function';
+  for(const type of canCheck?types:['']){
+    if(type&&!MediaRecorder.isTypeSupported(type))continue;
+    try{
+      const options={videoBitsPerSecond:1500000};
+      if(type)options.mimeType=type;
+      const rec=new MediaRecorder(stream,options);
+      rec.start();
+      return {rec,type};
+    }catch(e){
+      if(e.name==='SecurityError'||e.name==='NotAllowedError')throw e;
+      // Some hardware reports a codec but cannot start its encoder.
+    }
+  }
+  throw Error('format');
+}
+function begin(training=null){
+  if(state!=='ready'||!stream||document.querySelector('dialog[open]'))return;
+  clipFps=null;
+  displayRates();
+  const t=turn={...labels(),...profile,question:el('asked').value.trim(),controller:new AbortController(),parts:[],training};
+  if(!training){profile.question='';el('question').value=''}
+  if(!validId(t.person)||!validId(t.voice))return fail(t,'bad_request');
+  try {
+    const {rec,type}=startRecorder();
+    t.recorder=rec;
+    rec.ondataavailable=e=>{if(valid(t)&&e.data.size)t.parts.push(e.data)};
+    rec.onerror=()=>fail(t,'recording');
+    rec.onstop=()=>{
+      if(!valid(t))return;
+      clearTimeout(t.guard);
+      if(state!=='thinking')return fail(t,'recording');
+      const dt=t.last&&t.first?t.last.time-t.first.time:0;
+      const measured=dt>=.5?(t.last.count-t.first.count)/dt:0;
+      const counters=preview.requestVideoFrameCallback||preview.getVideoPlaybackQuality||'webkitDecodedFrameCount' in preview;
+      const rate=counters?measured:stream.getVideoTracks()[0].getSettings().frameRate;
+      // Older team servers do not validate the encoded file. Keep their existing guard.
+      if(fpsMode==='legacy'&&(!rate||rate<minimumFPS))return fail(t,'previewSlow');
+      const mime=(t.parts[0]?.type||rec.mimeType||type).split(';')[0].trim().toLowerCase();
+      if(!['video/mp4','video/webm'].includes(mime))return fail(t,'format');
+      const blob=new Blob(t.parts,{type:mime});
+      t.parts.length=0;t.recorder=null;
+      if(!blob.size)return fail(t,'bad_video');
+      submitVideo(t,blob);
+    };
+    t.start=performance.now();
+    change('recording');
+    if(training) message(training.texts[t.lang],t.lang==='zh'?'':training.texts.zh||'',guide('Training clip. Tap Stop to send or Cancel to discard.','Training clip. Space sends the example. Esc cancels.'),false,t.lang);
+    else message('Mouth your sentence','请无声说话',guide(palmReady()?'Lower your hand and speak. Show your palm again or tap Stop.':'Tap Stop to send. Recording ends after 8 seconds.',palmReady()?'Lower your hand and speak. Show your palm again or press Space to finish.':'Press Space to finish. Recording stops after 8 seconds.'));
+    const animate=()=>{
+      if(!valid(t)||state!=='recording')return;
+      const seconds=Math.min(8,(performance.now()-t.start)/1000);
+      el('clock').textContent=seconds.toFixed(1)+' / 8 s';
+      el('progress').style.width=(seconds*12.5)+'%';
+      t.anim=requestAnimationFrame(animate);
+    };
+    animate();
+    t.stopTimer=setTimeout(finishRecording,8000);
+  }catch(e){fail(t,e.message==='format'?'format':'recording')}
+}
+function finishRecording(){
+  if(state!=='recording')return;
+  const t=turn;
+  clearTimeout(t.stopTimer);
+  const remaining=1080-(performance.now()-t.start);
+  if(remaining>1){
+    el('hint').textContent='Finishing the one-second minimum…';
+    t.stopTimer=setTimeout(finishRecording,remaining);
+    return;
+  }
+  change('thinking');
+  message('Thinking…','正在识别',t.training?'Sending the training example…':'Waiting for the lip-reading service.');
+  t.guard=setTimeout(()=>fail(t,'recording'),2500);
+  try { t.recorder.stop() } catch{fail(t,'recording')}
+}
+
+
+// Only same-origin relative URLs are used. Abort requests when a session is cancelled.
+function errorCode(e){
+  return Object.hasOwn(errors,e.message)?e.message:'offline';
+}
+async function request(path,init={},ms=10000,signal){
+  const local=new AbortController();
+  const stop=()=>local.abort();
+  if(signal?.aborted)stop();
+  signal?.addEventListener('abort',stop,{once:true});
+  const timer=setTimeout(stop,ms);
+  try{
+    const response=await fetch(path,{...init,cache:'no-store',signal:local.signal,
+      credentials:'same-origin',mode:'same-origin',redirect:'error'});
+    if(response.status===504||response.status===408)throw Error('timeout');
+    if(path==='/speak'){
+      if(!response.ok){
+        const err=await response.json().catch(()=>null);
+        if(err && textOK(err.text) && Object.hasOwn(languages,err.speak_lang)){
+          return {local:true,lang:err.speak_lang,text:err.text,code:err.code};
+        }
+        throw Error(err?.code==='bad_request'?'bad_request':'speak');
+      }
+      if(!response.headers.get('Content-Type')?.toLowerCase().startsWith('audio/wav'))throw Error('speak');
+      const encoded=response.headers.get('X-Text');
+      let text='';
+      if(encoded){
+        try{text=decodeURIComponent(encoded)}catch{text=''}
+      }
+      const wav=await response.blob();
+      if(!wav.size)throw Error('speak');
+      return {wav,text};
+    }
+    const result=await response.json();
+    if(!local.signal.aborted&&(path.startsWith('/phrases?')||path==='/read'||path==='/enroll')){
+      if(path.startsWith('/phrases?') && !signal && response.ok && Array.isArray(result)){
+        localMode=response.headers.get('X-Unsaid-Mode')==='practice';
+        localVoice=response.headers.get('X-Unsaid-Voice')||'browser';
+      }
+      const policy=response.headers.get('X-Unsaid-FPS-Mode');
+      fpsMode=policy==='test'||policy==='strict'?policy:'legacy';
+      const encoded=Number(response.headers.get('X-Clip-FPS'));
+      if((path==='/read'||path==='/enroll')&&Number.isFinite(encoded)&&encoded>0){
+        clipFps=encoded;
+      }
+      displayRates();
+      if(result?.status==='error'&&result.code==='bad_video'&&encoded>0&&encoded<minimumFPS)throw Error('fps');
+    }
+    if(result?.status==='error')throw Error(Object.hasOwn(errors,result.code)?result.code:'server');
+    if(!response.ok)throw Error('server');
+    return result;
+  }catch(e){
+    if(local.signal.aborted)throw Error('timeout');
+    if(e instanceof SyntaxError)throw Error('invalid');
+    throw e;
+  }finally{
+    clearTimeout(timer);
+    signal?.removeEventListener('abort',stop);
+  }
+}
+function postJSON(path,data,t,ms=10000){
+  return request(path,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(data)},ms,t.controller.signal);
+}
+async function loadPhrases(){
+  const version=++dictionaryVersion;
+  try{
+    const list=await request('/phrases?person='+encodeURIComponent(profile.person));
+    if(!Array.isArray(list))throw Error('invalid');
+    if(version!==dictionaryVersion)return;
+    connection='up';
+    examples={};
+    for(const item of list)for(const [l,n] of Object.entries(item.examples||{})){
+      if(n>0)(examples[l]??={})[item.phrase_id]=n;
+    }
+    phrases=list.filter(x=>x&&textOK(x.phrase_id)&&x.texts);
+    service();actionLabel();
+    el('library').textContent='Phrases';
+    if(el('phrasePanel').open)populateList();
+    updateCaption();
+  }catch{
+    if(version!==dictionaryVersion)return;
+    connection='down';service();actionLabel();
+    if(el('phrasePanel').open)el('listNote').textContent='Please try again. Could not refresh the phrase list.';
+    if(!phrases.length)el('library').textContent='Phrases';
+  }
+}
+function translation(item,lang,source){
+  if(lang===source)return item.text;
+  const entry=item.phrase_id && phrases.find(p=>p.phrase_id===item.phrase_id);
+  const text=item.texts?.[lang]??entry?.texts?.[lang];
+  return textOK(text)?text:'';
+}
+function caption(item,source){
+  if(source==='zh')return '';
+  return translation(item,'zh',source);
+}
+function validOption(item){
+  return item && textOK(item.text) && (item.phrase_id===null || textOK(item.phrase_id));
+}
+async function submitVideo(t,blob){
+  const form=new FormData();
+  form.append('video',blob,blob.type.includes('mp4')?'clip.mp4':'clip.webm');
+  form.append('person',t.person);
+  form.append('lang',t.lang);
+  if(t.training)form.append('phrase_id',t.training.phrase_id);
+  else if(t.question)form.append('last_question',t.question);
+  if(!t.training)el('reads').textContent=String(++readCount);
+  try{
+    const result=await request(t.training?'/enroll':'/read',{method:'POST',body:form},13000,t.controller.signal);
+    if(!valid(t))return;
+    if(t.training){
+      if(result?.status!=='ok'||result.phrase_id!==t.training.phrase_id)return fail(t,'enroll');
+      clearTurn();ready();
+      message('Example accepted','示例已接收','Open Phrases to add another example or try a recording.');
+      await loadPhrases();
+      if(localMode&&state==='ready'&&Object.keys(examples[labels().lang]||{}).length>=3)ready();
+      return;
+    }
+    if(!result||result.lang!==t.lang)return fail(t,'invalid');
+    // No local confidence threshold. The server alone returns sure or unsure.
+    if(result.status==='sure' && validOption(result)){
+      if(localMode)return fail(t,'invalid');
+      return speak(t,result);
+    }
+    if(result.status!=='unsure'||!textOK(result.request_id)||!Array.isArray(result.options)||
+        result.options.length!==3||!result.options.every(validOption))return fail(t,'invalid');
+    t.requestId=result.request_id;
+    t.options=result.options;
+    change('choosing');
+    message('Choose a phrase','请选择一句话',localMode?'Choose the intended phrase, or cancel if none match.':guide('Tap an option or cancel. New phrases are saved.','Press 1, 2 or 3. Esc cancels. New choices are saved.'));
+    el('choices').classList.toggle('tight',t.options.some(x=>x.text.length>34)||(t.out!==t.lang&&t.out!=='zh'));
+    t.options.forEach((item,i)=>{
+      const btn=document.createElement('button');
+      const key=document.createElement('kbd');
+      key.textContent=String(i+1);
+      const title=document.createElement('span');
+      title.lang=t.lang;title.textContent=item.text;
+      const note=document.createElement('small');
+      note.lang='zh-Hans';note.textContent=caption(item,t.lang);title.append(note);
+      if(t.out!==t.lang&&t.out!=='zh'){
+        const target=document.createElement('small');
+        target.textContent=translation(item,t.out,t.lang);
+        target.lang=t.out;target.className='other';
+        title.append(target);
+      }
+      btn.append(key,title);
+      btn.onclick=()=>choose(i);
+      el('choices').append(btn);
+    });
+  }catch(e){fail(t,errorCode(e))}
+}
+async function choose(index){
+  if(state!=='choosing'||!turn?.options?.[index])return;
+  const t=turn;
+  const chosen=t.options[index];
+  change('thinking'); // ignore key repeats and competing choices while confirming
+  message(chosen.text,caption(chosen,t.lang),'Confirming your choice…',false,t.lang);
+  try{
+    const result=await postJSON('/confirm',{request_id:t.requestId,text:chosen.text},t);
+    if(!valid(t))return;
+    if(result?.status!=='ok'||!textOK(result.phrase_id)||!textOK(result.text)||
+       result.text.trim()!==chosen.text.trim())return fail(t,'confirm');
+    if(!chosen.phrase_id || result.added)loadPhrases();
+    return speak(t,{phrase_id:result.phrase_id,text:result.text});
+  }catch(e){
+    fail(t,e.message==='bad_request'?'confirm':errorCode(e));
+  }
+}
+
+// One media element for the entire page, including the first silent gesture.
+const player=new Audio();
+player.preload='auto';
+let primed=false;
+function primeSound(){
+  if(primed||activeAudio||!securePage||state==='speaking')return;
+  primed=true;
+  // 50 ms of zero-amplitude mono PCM (8 kHz, 16 bit), generated entirely in memory.
+  const bytes=new Uint8Array(44+800);
+  bytes.set([82,73,70,70,68,3,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,
+    1,0,64,31,0,0,128,62,0,0,2,0,16,0,100,97,116,97,32,3,0,0]);
+  const url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
+  player.src=url;
+  let cleaned=false;
+  function cleanup(){
+    if(cleaned)return;
+    cleaned=true;
+    player.removeEventListener('ended',cleanup);
+    player.removeEventListener('error',cleanup);
+    URL.revokeObjectURL(url);
+  }
+  player.addEventListener('ended',cleanup);
+  player.addEventListener('error',cleanup);
+  setTimeout(cleanup,1200);
+  try{
+    player.play()?.catch(()=>{cleanup();primed=false});
+  }catch{cleanup();primed=false}
+}
+document.addEventListener('click',primeSound,true);
+document.addEventListener('touchend',primeSound,{capture:true,passive:true});
+document.addEventListener('keydown',e=>{if(e.code==='Space'||e.key==='Enter')primeSound()},true);
+
+// Local voices only. No private text is deliberately handed to a cloud browser voice.
+function installed(lang){
+  const choices=(voiceEngine?.getVoices()||[]).filter(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===lang);
+  return choices.find(v=>v.lang.toLowerCase()===locale[lang].toLowerCase())||choices[0];
+}
+function sayLocal(text,lang){
+  return new Promise((resolve,reject)=>{
+    const voice=installed(lang);
+    if(!voice||!window.SpeechSynthesisUtterance)return reject(Error('voice'));
+    const u=speechRef=new SpeechSynthesisUtterance(text);
+    u.voice=voice;u.lang=voice.lang;
+    let done=false;
+    const finish=err=>{
+      if(done)return;
+      done=true;clearTimeout(timer);
+      u.onend=u.onerror=null;
+      speechRef=null;voiceTask=null;
+      if(err)reject(Error(err==='not-allowed'?'blocked':'playback'));else resolve();
+    };
+    const timer=setTimeout(()=>{finish(true);voiceEngine.cancel()},25000);
+    voiceTask=()=>finish(true);
+    const quiet=setTimeout(()=>{if(!done&&!voiceEngine.speaking){finish(true);voiceEngine.cancel()}},4000);
+    u.onend=()=>{clearTimeout(quiet);finish(false)};
+    u.onerror=e=>finish(e.error||true);
+    try{voiceEngine.speak(u)}catch{finish(true)}
+  });
+}
+function playWav(blob,signal){
+  return new Promise((resolve,reject)=>{
+    const a=activeAudio=player;
+    const src=URL.createObjectURL(blob);
+    let done=false;
+    const stop=()=>end(true);
+    const timer=setTimeout(stop,30000);
+    function end(error){
+      if(done)return;
+      done=true;
+      clearTimeout(timer);signal.removeEventListener('abort',stop);
+      a.onerror=a.onended=null;
+      a.pause();
+      a.removeAttribute('src');
+      URL.revokeObjectURL(src);
+      activeAudio=null;
+      if(error)reject(Error(error.name==='NotAllowedError'?'blocked':'playback'));else resolve();
+    }
+    signal.addEventListener('abort',stop,{once:true});
+    a.src=src;
+    a.onended=()=>end(false);a.onerror=stop;
+    try { a.play()?.catch(end) } catch(e) { end(e) }
+  });
+}
+// A browser may still require an explicit tap for a new audio source.
+// Reuse the response in memory without resending the video or confirming twice.
+async function playAnswer(t,play){
+  try{return await play()}
+  catch(e){
+    if(!valid(t)||e.message!=='blocked')throw e;
+  }
+  change('blocked');
+  el('hint').textContent='Your browser paused the sound. Tap Play answer.';
+  await new Promise((resolve,reject)=>{
+    const stop=()=>reject(Error('playback'));
+    t.controller.signal.addEventListener('abort',stop,{once:true});
+    t.guard=setTimeout(stop,30000);
+    t.resumePlayback=()=>{
+      if(!valid(t))return;
+      clearTimeout(t.guard);
+      t.controller.signal.removeEventListener('abort',stop);
+      t.resumePlayback=null;
+      change('speaking');
+      el('hint').textContent=guide('Tap Stop to end playback.','Esc stops playback.');
+      play().then(resolve,reject);
+    };
+  });
+}
+
+// Display the original, the exact output text and Chinese without duplicate lines.
+let shown=null;
+function renderSpoken(t,item,spoken,lang,hint){
+  const source=item.text;
+  const isChinese=lang==='zh'&&textOK(spoken);
+  const zh=isChinese && spoken!==source ? spoken : caption(item,t.lang);
+  const extra=textOK(spoken)&&spoken!==source&&spoken!==zh?spoken:'';
+  message(source,zh,hint,false,t.lang);
+  if(extra){
+    el('spoken').lang=lang;
+    el('spoken').textContent=extra;
+    el('spoken').hidden=false;
+  }
+  const length=source.length+zh.length+extra.length;
+  el('message').className=length>145?'verylong':length>65||source.length>39?'long':'';
+  if(!t.manual && !zh && t.lang!=='zh'){
+    shown={item,lang:t.lang};
+  }
+}
+function updateCaption(){
+  if(!shown)return;
+  const text=caption(shown.item,shown.lang);
+  if(text){
+    el('zh').textContent=text;
+    const length=el('line').textContent.length+el('spoken').textContent.length+text.length;
+    if(length>145)el('message').className='verylong';
+    else if(length>65)el('message').className='long';
+    shown=null;
+  }
+}
+// A freshly confirmed phrase can be translated in the background on the server.
+async function refreshCaption(target){
+  if(!target?.item.phrase_id)return;
+  for(const ms of [0,1000,2200,4000,6000]){
+    if(ms)await new Promise(resolve=>setTimeout(resolve,ms));
+    if(shown!==target||el('phrasePanel').open)return;
+    await loadPhrases();
+    if(shown!==target)return;
+  }
+}
+async function speak(t,item){
+  if(!valid(t))return;
+  change('speaking');
+  renderSpoken(t,item,'',t.out,'Requesting voice…');
+  const payload={phrase_id:item.phrase_id,text:item.text,text_lang:t.lang,speak_lang:t.out,voice:t.voice};
+  try{
+    let response, note='';
+    try{
+      response=t.manual?{local:true,text:item.text,lang:t.lang}:await postJSON('/speak',payload,t,9000);
+    }catch(e){
+      if(!valid(t))return;
+      if(e.message!=='timeout'&&!(e instanceof TypeError))return fail(t,errorCode(e));
+      const known=translation(item,t.out,t.lang);
+      response={local:true,text:known||item.text,lang:known?t.out:t.lang};
+      note=known?'Voice service unavailable. Using a browser voice.':
+        'No target translation available. Using the original language.';
+    }
+    if(!valid(t))return;
+    if(response.local){
+      if(!note)note=(localMode&&localVoice==='Qwen relay'&&response.code==='voice_unavailable'?'Qwen unavailable · ':'')+'Browser voice · '+languages[response.lang];
+      if(response.lang!==t.out)note='Playing original · '+languages[response.lang];
+      renderSpoken(t,item,response.text,response.lang,note);
+      if(!installed(response.lang)){
+        if(response.lang!==t.lang&&installed(t.lang)){
+          note='No local '+languages[response.lang]+' voice. Playing original · '+languages[t.lang];
+          el('hint').textContent=note;
+          await playAnswer(t,()=>sayLocal(item.text,t.lang));
+        }else throw Error('voice');
+      }else await playAnswer(t,()=>sayLocal(response.text,response.lang));
+    }else{
+      renderSpoken(t,item,response.text,t.out,guide('Tap Stop to end playback.','Esc stops playback.'));
+      await playAnswer(t,()=>playWav(response.wav,t.controller.signal));
+    }
+    if(!valid(t))return;
+    if(shown&&!t.manual)refreshCaption(shown);
+    complete(t,note);
+  }catch(e){
+    if(!valid(t))return;
+    clearTurn();change(stream?'ready':'off');
+    el('hint').textContent=e.message==='voice'?errors.voice:errors.playback;
+    el('hint').classList.add('error');
+    screenTimer=setTimeout(ready,20000);
+  }
+}
+
+function primary(){
+  if(state==='ready'&&needsExamples())el('library').click();
+  else if(state==='ready')begin();
+  else if(state==='recording')finishRecording();
+  else if(state==='off')cameraOn();
+  else if(state==='blocked')turn?.resumePlayback?.();
+}
+el('action').onclick=primary;
+el('swap').onclick=()=>{
+  const a=el('input'),b=el('output');
+  [a.value,b.value]=[b.value,a.value]; ready();
+};
+function explicitSpeech(item,lang,out,manual){
+  if(!['ready','off'].includes(state)||turn)return;
+  const t=turn={...profile,lang,out,manual,controller:new AbortController(),parts:[]};
+  speak(t,item);
+}
+el('typeBtn').onclick=()=>{
+  el('typeLang').value=labels().lang;
+  el('typeLang').onchange=()=>{
+    el('typeNote').textContent=installed(el('typeLang').value)?'':'No local voice detected. You can still show your message.';
+  };
+  el('typeLang').onchange();
+  el('typePanel').showModal(); el('draft').focus();
+};
+el('typePanel').onclose=()=>{el('draft').value='';el('typeNote').textContent=''};
+el('typeClose').onclick=()=>el('typePanel').close();
+el('typeForm').onsubmit=e=>{
+  e.preventDefault();
+  const text=el('draft').value.trim(),lang=el('typeLang').value;
+  if(!text)return;
+  el('typePanel').close();
+  explicitSpeech({phrase_id:null,text},lang,lang,true);
+};
+el('usePhrase').onclick=()=>{
+  const item=activeExample(),{lang,out}=labels();
+  if(!item?.texts[lang])return;
+  el('phrasePanel').close();
+  explicitSpeech({...item,text:item.texts[lang]},lang,out,false);
+};
+el('cancel').onclick=cancel;
+el('camera').onclick=()=>stream?cameraOff():cameraOn();
+for(const name of ['input','output'])el(name).addEventListener('change',()=>{el(name).blur();ready()});
+window.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='Escape'){
+    if(state!=='starting')cancel();
+    return;
+  }
+  if(e.target.matches('select,input,textarea'))return;
+  if(e.code==='Space' || e.key===' '){
+    e.preventDefault();
+    if(!e.repeat)primary();
+  }else if(!e.repeat && state==='choosing' && ['1','2','3'].includes(e.key))choose(Number(e.key)-1);
+});
+
+// Local checks do not submit any text to /speak.
+function voiceInfo(){
+  if(!el('panel').open)return;
+  for(const btn of el('voiceChecks').children){
+    const lang=btn.dataset.lang;
+    const voice=installed(lang);
+    btn.title=voice?.name||'No local voice found';
+    btn.classList.toggle('available',Boolean(voice));
+    btn.textContent=lang.toUpperCase()+(voice?' · Test':' · Missing');
+  }
+}
+for(const lang of ['zh','pl','en','ru']){
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.dataset.lang=lang;
+  btn.onclick=async()=>{
+    if(voiceTask)return;
+    const name=installed(lang)?.name;
+    el('voiceNote').textContent=languages[lang]+' — '+(name||'No local voice installed');
+    try{await sayLocal(testText[lang],lang)}
+    catch(e){
+      if(el('panel').open)el('voiceNote').textContent=e.message==='voice'?
+        'No local '+languages[lang]+' voice. Check Windows language and speech options.':errors.playback;
+    }
+  };
+  el('voiceChecks').append(btn);
+}
+voiceEngine?.addEventListener('voiceschanged',voiceInfo);
+voiceEngine?.getVoices();
+el('settings').onclick=()=>{
+  el('captureSize').value=captureSize;
+  displayRates();
+  Object.keys(profile).forEach(id=>el(id).value=profile[id]);
+  el('voiceNote').textContent='';
+  el('voice').closest('label').hidden=localMode;
+  el('panel').showModal();voiceInfo();
+};
+el('discard').onclick=()=>el('panel').close();
+el('panel').onclose=()=>{releaseMedia();el('question').value=''};
+el('form').onsubmit=e=>{
+  e.preventDefault();
+  if(!validId(el('person').value)||!validId(el('voice').value))return;
+  const person=profile.person;
+  const restartCamera=captureSize!==el('captureSize').value&&!!stream;
+  captureSize=el('captureSize').value;
+  if(restartCamera)cameraOff();
+  for(const id of Object.keys(profile))profile[id]=el(id).value.trim();
+  el('panel').close();
+  if(restartCamera)cameraOn();else ready();
+  if(profile.person!==person){
+    phrases=[];examples={};el('library').textContent='Phrases';
+    connection='pending';service();
+    loadPhrases().then(()=>{if(state==='ready'||state==='off')ready()});
+  }
+};
+
+// Optional enrollment is separate from all normal /read and /confirm activity.
+function activeExample(){
+  return phrases.find(x=>x.phrase_id===el('trainingPhrase').value);
+}
+function displayExample(){
+  const item=activeExample();
+  const lang=labels().lang;
+  el('sourceSample').textContent=item?.texts[lang]||'';
+  el('sourceSample').lang=lang;
+  el('chineseSample').textContent=lang==='zh'?'':item?.texts.zh||'';
+  const out=labels().out;
+  el('otherSample').lang=out;
+  el('otherSample').textContent=out===lang||out==='zh'?'':item?.texts[out]||'';
+  el('agree').checked=false;
+  el('train').disabled=true;
+  el('phraseSample').hidden=!item;
+  el('usePhrase').hidden=!item;
+  el('usePhrase').textContent='Speak · '+languages[labels().out];
+  if(item && localMode){
+    const n=Object.keys(examples[lang]||{}).length;
+    el('listNote').textContent=n+' of '+phrases.length+' trained. '+(n<3?'Record at least three different phrases.':'Ready to try. Two examples per phrase are recommended.');
+  }
+  el('training').hidden=!item||!stream;
+  el('trainNote').textContent=localMode?'One silent clip for '+profile.person+'. The app keeps mouth movement data in memory until you stop the local server.':'This starts a separate recording for '+profile.person+'. '+
+    guide('Tap Stop or wait 8 seconds to send. Tap Cancel to discard.','Space or the 8-second timer sends it to the training service. Esc cancels before upload.');
+}
+function populateList(){
+  const lang=labels().lang;
+  const selector=el('trainingPhrase');
+  const before=selector.value;
+  selector.replaceChildren();
+  for(const phrase of phrases){
+    if(textOK(phrase.texts[lang]))selector.add(new Option(phrase.texts[lang]+(localMode?'  ·  '+(phrase.examples?.[lang]||0)+' samples':''),phrase.phrase_id));
+  }
+  if(Array.from(selector.options).some(o=>o.value===before))selector.value=before;
+  el('phraseLabel').hidden=!selector.length;
+  el('listNote').textContent=selector.length?'':'No phrases loaded. Try refreshing the list.';
+  displayExample();
+}
+el('library').onclick=()=>{
+  el('training').open=localMode;
+  if(localMode && needsExamples()){
+    const item=phrases.find(x=>x.texts?.[labels().lang]&&!x.examples?.[labels().lang]);
+    if(item&&Array.from(el('trainingPhrase').options).some(o=>o.value===item.phrase_id))el('trainingPhrase').value=item.phrase_id;
+  }
+  el('phrasePanel').showModal();
+  populateList();
+  if(!phrases.length || connection!=='up')loadPhrases();
+};
+el('reload').onclick=loadPhrases;
+el('closeList').onclick=()=>el('phrasePanel').close();
+el('trainingPhrase').onchange=displayExample;
+el('agree').onchange=()=>{el('train').disabled=!el('agree').checked};
+el('training').ontoggle=()=>{
+  if(!el('training').open){el('agree').checked=false;el('train').disabled=true}
+};
+el('trainingForm').onsubmit=e=>{
+  e.preventDefault();
+  const example=activeExample();
+  if(!el('training').open||!el('agree').checked||!example||!stream)return;
+  el('phrasePanel').close();
+  begin(example);
+};
+window.addEventListener('pagehide',()=>{cameraOff();primed=false});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state==='recording')cancel();
+});
+el('output').value='zh';
+if(securePage)loadPhrases().then(()=>{if(localMode&&state==='ready'&&!readCount)ready()});
+window.addEventListener('online',()=>{if(securePage)loadPhrases()});
+window.addEventListener('offline',()=>{connection='down';service()});
+cameraOn();
+
+// Open palm: hold it to start, lower the hand and speak, hold it again to finish.
+// Runs fully in the browser on small preview frames; nothing extra is sent anywhere.
+const palm={since:0,seen:0,free:true,again:0};
+function palmProgress(share){
+  el('palm').hidden=!(share>0);
+  el('palm').style.setProperty('--p',Math.min(100,Math.round(share*100)));
+}
+function openPalm(now){
+  const r=palmModel.recognizeForVideo(preview,now);
+  return r.gestures.some((g,i)=>{
+    const p=r.landmarks[i];
+    // A small hand belongs to somebody in the background.
+    const size=Math.hypot((p[0].x-p[12].x)*preview.videoWidth,(p[0].y-p[12].y)*preview.videoHeight)/Math.min(preview.videoWidth,preview.videoHeight);
+    const far=(a,b)=>Math.hypot((p[a].x-p[b].x)*preview.videoWidth,(p[a].y-p[b].y)*preview.videoHeight);
+    const straight=[8,12,16,20].every(tip=>far(tip,0)>1.2*far(tip-2,0));
+    const upright=(p[0].y-p[12].y)*preview.videoHeight>1.3*Math.abs(p[0].x-p[12].x)*preview.videoWidth;
+    const name=g[0]?.categoryName;
+    return size>.2&&upright&&(name==='Open_Palm'||straight&&(!name||name==='None'));
+  });
+}
+function palmStep(){
+  const active=palmReady()&&stream&&['ready','recording'].includes(state)&&preview.readyState>1&&!document.hidden&&!document.querySelector('dialog[open]');
+  if(!active){palm.since=0;palm.free=false;palmProgress(0);return setTimeout(palmStep,200)}
+  const now=performance.now();
+  let up=false;
+  try{up=openPalm(now)}catch{}
+  if(up){
+    palm.seen=now;
+    if(palm.free){
+      palm.since||=now;
+      const need=state==='recording'?300:500,share=(now-palm.since)/need;
+      palmProgress(Math.max(.08,share));
+      if(share>=1){
+        palm.free=false;palm.since=0;palmProgress(0);
+        if(state==='ready')begin();else finishRecording();
+      }
+    }
+  }else if(now-palm.seen>250){
+    palm.since=0;palmProgress(0);
+    if(now-palm.seen>400)palm.free=true;       // the hand must go down between two signs
+  }
+  setTimeout(palmStep,Math.max(40,110-(performance.now()-now)));
+}
+async function loadPalm(){
+  try{
+    const {GestureRecognizer}=await import('./dlon/vision_bundle.mjs');
+    const files={wasmLoaderPath:'dlon/vision_wasm_internal.js',wasmBinaryPath:'dlon/vision_wasm_internal.wasm'};
+    const make=delegate=>GestureRecognizer.createFromOptions(files,{runningMode:'VIDEO',numHands:2,baseOptions:{modelAssetPath:'dlon/gesture_recognizer.task',delegate}});
+    palmModel=await make('GPU').catch(()=>make('CPU'));
+    if(state==='ready'&&!completed&&!readCount)ready();
+    palmStep();
+  }catch(e){console.warn('Open palm is not available',e)}
+}
+try{el('palmOn').checked=localStorage.getItem('palm')!=='off'}catch{}
+el('palmOn').onchange=()=>{try{localStorage.setItem('palm',el('palmOn').checked?'on':'off')}catch{}};
+if(securePage)loadPalm();
+
+</script>
+</body>
+</html>

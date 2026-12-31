@@ -1,0 +1,142 @@
+Can I have some tea / I want some tea|可以给我一杯茶吗？|Poproszę herbatę
+Can I brush my teeth|我可以刷牙吗？|Czy mogę umyć zęby?
+I need to wash my hands|我需要洗手。|Muszę umyć ręce
+Please help me wash|请帮我洗一下。|Pomóż mi się umyć
+I want some soup|我想喝点汤。|Mam ochotę na zupę
+Can I have some coffee / I want some coffee|可以给我一杯咖啡吗？|Poproszę kawę
+Can I have some bread|可以给我一点面包吗？|Poproszę trochę chleba
+Can I eat now|我现在可以吃东西了吗？|Czy mogę już jeść?
+My mouth is dry|我口干。|Mam sucho w ustach
+My throat hurts|我嗓子疼。|Boli mnie gardło
+My head hurts|我头疼。|Boli mnie głowa
+My back hurts so much|我的背很疼。|Bardzo bolą mnie plecy
+My stomach hurts|我肚子疼。|Boli mnie brzuch
+My chest feels heavy|我胸口发闷。|Czuję ciężar w klatce piersiowej
+My legs feel so weak|我的腿很没力气。|Mam bardzo słabe nogi
+My neck feels stiff|我的脖子很僵。|Mam sztywny kark
+My eyes are burning|我的眼睛很刺痛。|Pieką mnie oczy
+My heart is racing|我的心跳得很快。|Serce bije mi bardzo szybko
+My skin feels hot|我的皮肤发烫。|Mam gorącą skórę
+It hurts to talk|我一说话就疼。|Boli mnie, gdy mówię
+It hurts to breathe|我一呼吸就疼。|Boli mnie, gdy oddycham
+My voice is gone|我发不出声音了。|Nie mam głosu
+I cannot speak right now|我现在不能说话。|Nie mogę teraz mówić
+I feel very weak|我感觉很虚弱。|Czuję się bardzo słabo
+I am very uncomfortable here|我在这里很不舒服。|Jest mi tu bardzo niewygodnie
+Can you bring me a pillow|可以帮我拿个枕头吗？|Czy możesz przynieść mi poduszkę?
+I need some quiet right now|我现在需要安静。|Potrzebuję teraz ciszy
+The noise is too loud|声音太吵了。|Jest za głośno
+I will try to sleep now|我现在想睡一会儿。|Spróbuję teraz zasnąć
+Can you call a nurse / Please call a nurse / I need a nurse|可以叫一下护士吗？|Czy możesz wezwać pielęgniarkę?
+I need help right now / I need help / Please help me|我现在需要帮助。|Potrzebuję teraz pomocy
+I am in pain|我很疼。|Bardzo mnie boli
+Can someone bring me my medicine|可以帮我拿一下药吗？|Czy ktoś może przynieść mi leki?
+I miss my family so much|我非常想念家人。|Bardzo tęsknię za rodziną
+Can you call my wife|可以给我妻子打个电话吗？|Czy możesz zadzwonić do mojej żony?
+Can you call my husband|可以给我丈夫打个电话吗？|Czy możesz zadzwonić do mojego męża?
+Please call my mom / Can you call my mom|请给我妈妈打电话。|Zadzwoń do mojej mamy
+Please call my dad / Can you call my dad|请给我爸爸打电话。|Zadzwoń do mojego taty
+My son is coming soon|我儿子很快就来。|Mój syn niedługo przyjdzie
+My daughter is coming soon|我女儿很快就来。|Moja córka niedługo przyjdzie
+Please tell mom I love her|请告诉妈妈我爱她。|Powiedz mamie, że ją kocham
+Please tell them I am fine|请告诉他们我没事。|Powiedz im, że nic mi nie jest
+They are waiting for me|他们在等我。|Oni na mnie czekają
+Can I see my family|我可以见我的家人吗？|Czy mogę zobaczyć się z rodziną?
+When can I walk|我什么时候能走路？|Kiedy będę chodzić?
+Will I be okay / Am I going to be okay|我会好起来吗？|Czy wszystko ze mną będzie dobrze?
+Will it hurt|会疼吗？|Czy to będzie bolało?
+How long will it take|需要多长时间？|Jak długo to potrwa?
+What are the results|结果怎么样？|Jakie są wyniki?
+What happens next|接下来怎么办？|Co będzie dalej?
+What did the doctor say|医生怎么说？|Co powiedział lekarz?
+When is the test|检查是什么时候？|Kiedy jest badanie?
+Do I need medicine|我需要吃药吗？|Czy potrzebuję leków?
+How often should I take this|这个多久吃一次？|Jak często mam to brać?
+I am allergic to this medicine|我对这种药过敏。|Mam uczulenie na ten lek
+Can I go outside|我可以出去吗？|Czy mogę wyjść na zewnątrz?
+Can I watch TV|我可以看电视吗？|Czy mogę pooglądać telewizję?
+I feel so alone|我觉得很孤单。|Czuję się bardzo samotnie
+I am very sad|我很难过。|Bardzo mi smutno
+I am so happy to see you|见到你我很高兴。|Bardzo się cieszę, że cię widzę
+Please do not leave / Please don't leave me|请不要走。|Nie odchodź
+Please come back soon|请快点回来。|Wróć szybko
+Please hold my hand|请握住我的手。|Potrzymaj mnie za rękę
+I will get better|我会好起来的。|Wyzdrowieję
+Thank you for your help / Thank you for helping me / Thanks for helping me / Thanks for your help|谢谢你的帮助。|Dziękuję za pomoc
+Thank you very much|非常感谢。|Bardzo dziękuję
+You are very kind|你人真好。|To bardzo miłe z twojej strony
+Nice to meet you|很高兴认识你。|Miło mi cię poznać
+Have a good day|祝你今天愉快。|Miłego dnia
+Please do not worry about me|请不要为我担心。|Nie martw się o mnie
+Please take care of yourself|请照顾好自己。|Dbaj o siebie
+Could you please tell me more|可以多告诉我一些吗？|Czy możesz powiedzieć mi więcej?
+Can you speak slowly / Please speak slowly|你可以说慢一点吗？|Czy możesz mówić wolniej?
+Listen to me please|请听我说。|Posłuchaj mnie, proszę
+I am sorry / I'm sorry|对不起。|Przepraszam
+Please forgive me|请原谅我。|Wybacz mi
+You misunderstood what I said|你误会了我的话。|To nieporozumienie, chodziło mi o coś innego
+That was not my intention|那不是我的本意。|Nie taki był mój zamiar
+I agree with you|我同意你的看法。|Zgadzam się z tobą
+I do not want that / I don't want that|我不想要那个。|Nie chcę tego
+I do not know / I don't know|我不知道。|Nie wiem
+I need to think about it|我需要考虑一下。|Muszę się nad tym zastanowić
+Let me explain|让我解释一下。|Pozwól mi wyjaśnić
+Can you help me|你能帮帮我吗？|Czy możesz mi pomóc?
+Leave me alone please|请让我一个人待会儿。|Zostaw mnie na chwilę w spokoju
+I cannot find my glasses|我找不到我的眼镜。|Nie mogę znaleźć okularów
+I cannot find my keys|我找不到我的钥匙。|Nie mogę znaleźć kluczy
+I lost my wallet|我的钱包丢了。|Zginął mi portfel
+I lost my passport|我的护照丢了。|Zginął mi paszport
+My phone battery is dead|我的手机没电了。|Padła mi bateria w telefonie
+Can I charge my phone here|我可以在这里给手机充电吗？|Czy mogę tu naładować telefon?
+I miss you so much|我很想你。|Bardzo za tobą tęsknię
+You are my best friend|你是我最好的朋友。|Jesteś moją najbliższą osobą
+I will always love you|我会永远爱你。|Zawsze będę cię kochać
+Goodbye my friend|再见，我的朋友。|Żegnaj, przyjacielu
+See you soon|回头见。|Do zobaczenia
+Please help me turn over|请帮我翻个身。|Pomóż mi się obrócić
+I want to walk|我想走一走。|Chcę się przejść
+Can I sit here|我可以坐这里吗？|Czy mogę tu usiąść?
+I am falling down|我要摔倒了。|Zaraz upadnę
+Hello, how are you / How are you|你好，你好吗？|Cześć, jak się masz?
+Good morning|早上好。|Dzień dobry
+Good evening|晚上好。|Dobry wieczór
+What is your name|你叫什么名字？|Jak masz na imię?
+Where are you from|你是哪里人？|Skąd jesteś?
+I am from Poland|我来自波兰。|Jestem z Polski
+Happy New Year|新年快乐！|Szczęśliwego Nowego Roku
+Welcome to our project|欢迎了解我们的项目。|Witamy w naszym projekcie
+I do not speak Chinese|我不会说中文。|Nie mówię po chińsku
+Do you speak English|你会说英语吗？|Czy mówisz po angielsku?
+How much does it cost / How much is it / How much is this|这个多少钱？|Ile to kosztuje?
+That is too expensive|太贵了。|To za drogie
+Can I pay by card|可以刷卡吗？|Czy mogę zapłacić kartą?
+Where is the bathroom / Where is the toilet|洗手间在哪里？|Gdzie jest toaleta?
+Where is the train station|火车站在哪里？|Gdzie jest dworzec?
+Where is the nearest pharmacy|最近的药店在哪里？|Gdzie jest najbliższa apteka?
+Can you call me a taxi|可以帮我叫辆出租车吗？|Czy możesz zamówić mi taksówkę?
+Please take me to this address|请带我去这个地址。|Zawieź mnie pod ten adres
+I am lost|我迷路了。|Nie wiem, gdzie jestem
+Can you show me the way|你可以给我指路吗？|Czy możesz pokazać mi drogę?
+What time is it|现在几点了？|Która jest godzina?
+I would like to order food|我想点餐。|Chcę zamówić jedzenie
+Can I have the menu please|请给我菜单。|Poproszę menu
+Can I have the bill please|请结账。|Poproszę rachunek
+No meat please|请不要放肉。|Proszę bez mięsa
+It is not spicy, right|这个不辣，对吧？|To nie jest ostre, prawda?
+Can you write it down|你可以写下来吗？|Czy możesz to zapisać?
+I am in a meeting|我正在开会。|Jestem na spotkaniu
+I will call you later|我晚点给你打电话。|Zadzwonię później
+I am on my way|我在路上了。|Już jadę
+Please wait for me|请等等我。|Poczekaj na mnie
+I am running late|我要迟到了。|Trochę się spóźnię
+Can we talk later|我们可以晚点聊吗？|Czy możemy porozmawiać później?
+The baby is sleeping|宝宝在睡觉。|Dziecko śpi
+Can you take a picture|你可以帮忙拍张照吗？|Czy możesz zrobić zdjęcie?
+It is beautiful here|这里很美。|Pięknie tu
+I like it very much|我很喜欢。|Bardzo mi się to podoba
+Can I go to the toilet / Can I go to toilet / Can I go to the bathroom / Can I use the bathroom / Can I use the toilet / May I go to the toilet|我可以去洗手间吗？|Czy mogę iść do toalety?
+Can I have a blanket / I need a blanket / Please give me a blanket / Can you bring me a blanket|可以给我一条毯子吗？|Poproszę koc
+Can I go home|我可以回家吗？|Czy mogę wrócić do domu?
+I want to go home|我想回家。|Chcę wrócić do domu
+How did the operation go / How did the surgery go|手术做得怎么样？|Jak poszła operacja?

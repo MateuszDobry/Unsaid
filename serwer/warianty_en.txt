@@ -1,0 +1,18 @@
+toilet|I need to go to the toilet|I need to use the bathroom|I need to use the toilet|I need the bathroom|I need the toilet|I want to go to the toilet|I want to go to the bathroom|I have to go to the bathroom|I have to go to the toilet
+water|I need water|I want some water|I want water|Can I have some water|Can I get some water|Please give me some water|Can you give me some water|I am thirsty|I am very thirsty|I need a glass of water|I would like some water
+pain_here|It hurts here|I have pain here
+family|Can you call my family|Call my family please|I want to call my family
+light_off|Please turn off the light|Can you turn the light off|Turn off the light please|Could you turn off the light
+go_home|When can I go back home|When will I go home|When do I go home
+wait|Wait, I want to say something
+not_meant|That is not what I meant|That's not what I meant|That's not what I meant to say|I did not mean that
+operation|Did the surgery go well|Was the operation successful
+thanks_today|Thanks for helping me today|Thank you for your help today
+hungry|I am very hungry|I am so hungry
+doctor|Can you call the doctor|Can you call a doctor|I need a doctor|Please call a doctor
+phone|Where's my phone
+hot|It's too hot in here|It is very hot in here
+window|Can you open the window|Could you open the window
+repeat|Can you say that again|Can you repeat that|Could you repeat that please
+not_understand|I do not understand
+sit_up|Can you help me sit up|Please help me sit up
